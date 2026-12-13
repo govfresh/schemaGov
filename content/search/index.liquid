@@ -1,0 +1,14 @@
+---
+layout: layouts/base.liquid
+title: Search
+description: Search profiles, code lists, standards, and every field and term schemaGov defines.
+---
+<div class="container hero-xs hero-divider">
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ description }}</p>
+</div>
+
+<div class="container pt-4">
+  {% capture search_browse %}<p>Browse the <a href="/site-index/">site index</a> instead.</p>{% endcapture %}
+  {% include site-search.html mode="page" empty=search_browse %}
+</div>
