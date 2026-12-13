@@ -7,68 +7,75 @@ import vocabularyData from './vocabulary.js'
 const navData = JSON.parse(await fs.readFile(path.join(import.meta.dirname, 'nav.json'), 'utf8'))
 
 /**
- * One entry per searchable page: {id, title, url, body}. `body` is what
- * Lunr actually matches against beyond the title, so it has to carry real
- * field/term text, not just each page's short frontmatter description — a
- * search for `electoralSystem` (a field name) or `fptp` (a term code) needs
- * to find the Elections profile and the ElectoralSystem code list, and
- * neither word will ever appear in those pages' own one-line descriptions.
- * Built from the same `_data` every page itself is generated from, not
- * scraped HTML, so the index can never say more than the page actually
- * does.
+ * The site search index, in govfresh-ui's site-search shape (see
+ * _includes/site-search.html): { kinds, entries: [{ k, n, h, a, w, d, t }] }.
+ * A profile's field names and a term's codes and labels go in `a` (other
+ * names), so `electoralSystem` (a field) or `fptp` (a code) still finds the
+ * Elections profile and the ElectoralSystem code list. Longer text goes in
+ * `t`: matched, never shown. Built from the same `_data` every page itself
+ * is generated from, not scraped HTML, so the index can never say more
+ * than the page actually does.
  */
 export default async function () {
   const { built } = await profilesData()
+  const kinds = [
+    { id: 'profile', name: 'Profiles' },
+    { id: 'term', name: 'Vocabulary' },
+    { id: 'standard', name: 'Standards' },
+    { id: 'page', name: 'Pages' }
+  ]
   const entries = []
+  const clean = (list) => [...new Set(list.filter(Boolean).map((x) => String(x).trim()).filter(Boolean))]
+  const text = (list) => clean(list).join(' ')
 
   for (const b of built) {
-    const body = [b.description]
+    const names = []
+    const more = []
     for (const s of b.schemas) {
-      body.push(s.title, s.description)
-      for (const f of s.fields) body.push(f.name, f.description)
+      names.push(s.title)
+      more.push(s.description)
+      for (const f of s.fields) { names.push(f.name); more.push(f.description) }
     }
-    entries.push({ title: b.name, url: `/profiles/${b.slug}/`, body: body.join(' ') })
-
+    entries.push({ k: 'profile', n: b.name, h: `/profiles/${b.slug}/`, a: clean(names), d: b.description, t: text(more) })
   }
 
   // Every vocabulary term (class, property, code list) has a page. A code list's own values
-  // are searchable too, so `fptp` still finds ElectoralSystem. Names that differ only by
+  // are other names too, so `fptp` still finds ElectoralSystem. Names that differ only by
   // letter case share one page and so one entry.
   const vocabulary = await vocabularyData()
   for (const g of vocabulary.groups) {
-    const body = []
+    const names = []
+    const more = []
+    let line = ''
     for (const m of g.members) {
-      body.push(m.local, m.label, m.comment)
+      names.push(m.local, m.label)
+      more.push(m.comment)
       if (m.codelist) {
-        body.push(m.codelist.name, m.codelist.description)
-        for (const t of m.codelist.terms) body.push(t.code, t.name, t.description)
+        names.push(m.codelist.name)
+        line = line || m.codelist.description
+        more.push(m.codelist.description)
+        for (const t of m.codelist.terms) { names.push(t.code, t.name); more.push(t.description) }
       }
+      line = line || m.comment
     }
     const title = g.members.find((m) => m.codelist)?.codelist.name || g.title
-    entries.push({ title, url: `/v1/${g.canonical}/`, body: body.join(' ') })
+    entries.push({ k: 'term', n: title, h: `/v1/${g.canonical}/`, a: clean(names).filter((x) => x !== title), d: line, t: text(more) })
   }
 
   for (const std of STANDARDS) {
-    entries.push({ title: std.name, url: `/standards/${std.slug}/`, body: std.description })
+    entries.push({ k: 'standard', n: std.name, h: `/standards/${std.slug}/`, d: std.description })
   }
 
-  // The handful of static index/nav pages — matched by title, mostly; a
-  // short body is enough since there's no deeper structured content behind
-  // any of these the way there is for a profile or codelist.
+  // The handful of static pages, matched by title.
   for (const item of navData.docs) {
-    entries.push({ title: item.title, url: item.url, body: item.title })
+    entries.push({ k: 'page', n: item.title, h: item.url })
   }
-  // nav.icons entries are icon-only (see nav.njk's ICON_PRESETS for the
-  // same title fallback) and mostly external (GitHub) — only an internal
-  // one, like the search page itself, is worth a search-index entry.
-  const ICON_LABELS = { github: 'GitHub', search: 'Search' }
-  for (const item of navData.icons || []) {
-    if (/^https?:\/\//.test(item.url)) continue
-    const title = item.label || ICON_LABELS[item.type] || item.type
-    entries.push({ title, url: item.url, body: title })
-  }
-  entries.push({ title: 'Home', url: '/', body: 'schemaGov a shared vocabulary for government operations' })
-  entries.push({ title: 'Site index', url: '/site-index/', body: 'every page on the site' })
+  entries.push({ k: 'page', n: 'Home', h: '/', d: 'schemaGov: a shared vocabulary for government operations' })
+  entries.push({ k: 'page', n: 'Site index', h: '/site-index/', d: 'Every page on the site' })
 
-  return entries.map((e, id) => ({ id, ...e }))
+  // Drop empty fields so the file stays small.
+  for (const e of entries) for (const key of Object.keys(e)) {
+    if (e[key] === undefined || e[key] === '' || (Array.isArray(e[key]) && !e[key].length)) delete e[key]
+  }
+  return { kinds, entries }
 }
