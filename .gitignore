@@ -1,3 +1,5 @@
 _site/
 node_modules/
 .DS_Store
+ramp-check-report/
+test-results/
