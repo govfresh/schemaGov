@@ -143,7 +143,8 @@ export default async function (eleventyConfig) {
     const refName = (ref) => {
       const base = ref.replace('.schema.json', '').split('/').pop()
       const page = refPages && refPages[base]
-      return page ? `<a href="${page.url}">${page.title}</a>` : base
+      // Alone in its table cell, so a 44px target (gf-target, WCAG 2.5.5).
+      return page ? `<a href="${page.url}" class="gf-target">${page.title}</a>` : base
     }
     if (field.$ref) return refName(field.$ref)
     if (field.const) return `"${field.const}"`

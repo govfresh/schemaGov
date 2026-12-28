@@ -28,11 +28,11 @@ eleventyComputed:
       <dt class="col-sm-3">Full identifier (IRI)</dt>
       <dd class="col-sm-9 font-secondary text-break mb-2">{{ site.namespace }}{{ term.path }}</dd>
       <dt class="col-sm-3">Part of</dt>
-      <dd class="col-sm-9 mb-2"><a href="/v1/{{ term.setSegment }}/">{{ term.setName }}</a></dd>
+      <dd class="col-sm-9 mb-2"><a class="gf-target" href="/v1/{{ term.setSegment }}/">{{ term.setName }}</a></dd>
       <dt class="col-sm-3">JSON file</dt>
-      <dd class="col-sm-9 mb-2"><a href="/v1/codelists/{{ term.file }}" class="font-secondary">/v1/codelists/{{ term.file }}</a></dd>
+      <dd class="col-sm-9 mb-2"><a href="/v1/codelists/{{ term.file }}" class="font-secondary gf-target">/v1/codelists/{{ term.file }}</a></dd>
       <dt class="col-sm-3">Profile</dt>
-      <dd class="col-sm-9 mb-0"><a href="/profiles/{{ term.profile }}/">{{ term.profile }}</a></dd>
+      <dd class="col-sm-9 mb-0"><a class="gf-target" href="/profiles/{{ term.profile }}/">{{ term.profile }}</a></dd>
     </dl>
   </div>
 
