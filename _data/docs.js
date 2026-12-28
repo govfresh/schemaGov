@@ -15,8 +15,14 @@ const md = new MarkdownIt({ html: true, linkify: false })
 // at all, so a markdown table in SPEC.md would never pick up the shared
 // .table styling (gf-components.css) that every hand-authored <table> in
 // the njk templates already uses — wrap it the same way those are.
-md.renderer.rules.table_open = () => '<div class="table-responsive"><table class="table align-middle">\n'
+// tabindex="0": a wide table or code block scrolls sideways on a phone, and
+// keyboard users can only scroll a box that takes focus (WCAG 2.1.1).
+md.renderer.rules.table_open = () => '<div class="table-responsive" tabindex="0"><table class="table align-middle">\n'
 md.renderer.rules.table_close = () => '</table></div>\n'
+for (const rule of ['fence', 'code_block']) {
+  const render = md.renderer.rules[rule]
+  md.renderer.rules[rule] = (...args) => render(...args).replace(/^<pre(?![^>]*tabindex)/, '<pre tabindex="0"')
+}
 
 /**
  * Root-level .md files are rendered here rather than duplicated into a

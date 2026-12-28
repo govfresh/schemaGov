@@ -15,14 +15,18 @@
     "validate:pilot": "python3 tools/validate.py examples/pilot-uk-contracts && python3 tools/shacl.py examples/pilot-uk-contracts && python3 tools/validate.py examples/pilot-ie-datasets && python3 tools/shacl.py examples/pilot-ie-datasets && python3 tools/validate.py examples/pilot-seattle-meetings && python3 tools/shacl.py examples/pilot-seattle-meetings && python3 tools/validate.py examples/pilot-nws-alerts && python3 tools/shacl.py examples/pilot-nws-alerts && python3 tools/validate.py examples/pilot-eurostat-budget && python3 tools/shacl.py examples/pilot-eurostat-budget && python3 tools/validate.py examples/pilot-uk-legislation && python3 tools/shacl.py examples/pilot-uk-legislation && python3 tools/validate.py examples/pilot-bloomington-311 && python3 tools/shacl.py examples/pilot-bloomington-311 && python3 tools/validate.py examples/pilot-seattle-permits && python3 tools/shacl.py examples/pilot-seattle-permits && python3 tools/validate.py examples/pilot-chicago-permits && python3 tools/shacl.py examples/pilot-chicago-permits && python3 tools/validate.py examples/pilot-uk-elections && python3 tools/shacl.py examples/pilot-uk-elections && python3 tools/validate.py examples/pilot-govuk-services && python3 tools/shacl.py examples/pilot-govuk-services && python3 tools/validate.py examples/pilot-nyc-capital && python3 tools/shacl.py examples/pilot-nyc-capital && python3 tools/validate.py examples/pilot-govuk-assessments && python3 tools/shacl.py examples/pilot-govuk-assessments && python3 tools/validate.py examples/pilot-marin-pmr && python3 tools/shacl.py examples/pilot-marin-pmr",
     "check:context": "python3 tools/check-context.py",
     "audit:jsonld": "python3 tools/audit-jsonld.py",
-    "check:readability": "python3 scripts/readability.py"
+    "check:readability": "python3 scripts/readability.py",
+    "serve:a11y": "node scripts/gf-serve-site.mjs _site 8093",
+    "a11y": "ramp-check"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
     "@11ty/eleventy-navigation": "^1.0.5",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
+    "@playwright/test": "1.63.0",
     "markdown-it": "^14.1.0",
-    "n3": "^2.13.12"
+    "n3": "^2.13.12",
+    "ramp-check": "github:Mayor-s-Office-of-Innovation/ramp-check#ca23f40"
   },
   "license": "CC0-1.0 AND MIT"
 }
