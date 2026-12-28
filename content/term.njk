@@ -42,27 +42,27 @@ eleventyComputed:
       {% endif %}
       {% if m.subClassOf.length %}
       <dt class="col-sm-3">Subclass of</dt>
-      <dd class="col-sm-9 mb-2">{% for r in m.subClassOf %}<a href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      <dd class="col-sm-9 mb-2">{% for r in m.subClassOf %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       {% endif %}
       {% if m.subPropertyOf.length %}
       <dt class="col-sm-3">Subproperty of</dt>
-      <dd class="col-sm-9 mb-2">{% for r in m.subPropertyOf %}<a href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      <dd class="col-sm-9 mb-2">{% for r in m.subPropertyOf %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       {% endif %}
       {% if m.inverseOf.length %}
       <dt class="col-sm-3">Inverse of</dt>
-      <dd class="col-sm-9 mb-2">{% for r in m.inverseOf %}<a href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      <dd class="col-sm-9 mb-2">{% for r in m.inverseOf %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       {% endif %}
       {% if m.domainIncludes.length %}
       <dt class="col-sm-3">Used on</dt>
-      <dd class="col-sm-9 mb-2">{% for r in m.domainIncludes %}<a href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      <dd class="col-sm-9 mb-2">{% for r in m.domainIncludes %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       {% endif %}
       {% if m.rangeIncludes.length %}
       <dt class="col-sm-3">Value</dt>
-      <dd class="col-sm-9 mb-2">{% for r in m.rangeIncludes %}<a href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      <dd class="col-sm-9 mb-2">{% for r in m.rangeIncludes %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       {% endif %}
       {% if m.profile %}
       <dt class="col-sm-3">Profile</dt>
-      <dd class="col-sm-9 mb-2"><a href="/profiles/{{ m.profile }}/">{{ m.profile }}</a></dd>
+      <dd class="col-sm-9 mb-2"><a class="gf-target" href="/profiles/{{ m.profile }}/">{{ m.profile }}</a></dd>
       {% elif m.section %}
       <dt class="col-sm-3">Section</dt>
       <dd class="col-sm-9 mb-2">{{ m.section }}</dd>
