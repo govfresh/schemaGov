@@ -19,7 +19,7 @@ eleventyComputed:
   <h2 id="{{ s.slug }}">{{ s.title | safe }}</h2>
   <p>{{ s.description | linkifyTerms | inlineCode(profiles.built) | safe }}</p>
   {% if s.standards | length %}
-  <p class="icon-line mb-3"><i class="fa-solid fa-book"></i> Standards: {% for st in s.standards %}<a href="/standards/{{ st.slug }}/">{{ st.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  <p class="icon-line mb-3"><i class="fa-solid fa-book" aria-hidden="true"></i> Standards: {% for st in s.standards %}<a href="/standards/{{ st.slug }}/">{{ st.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
   {% endif %}
   <div class="table-responsive" tabindex="0">
     <table class="table gs-field-table align-middle">
@@ -74,9 +74,9 @@ eleventyComputed:
       <div class="hero-divider pb-3 mb-4">
         {% include "page-header.njk" %}
 
-        <p class="icon-line mt-3 mb-1"><i class="fa-solid fa-diagram-project"></i> Schemas: {{ profile.schemas | length }}</p>
-        <p class="icon-line mb-1"><i class="fa-solid fa-list"></i> Code lists: {{ profile.codelists | length }}</p>
-        <p class="icon-line mb-0"><i class="fa-solid fa-book"></i> Standards: {{ profile.source | linkifyTerms | safe }}</p>
+        <p class="icon-line mt-3 mb-1"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Schemas: {{ profile.schemas | length }}</p>
+        <p class="icon-line mb-1"><i class="fa-solid fa-list" aria-hidden="true"></i> Code lists: {{ profile.codelists | length }}</p>
+        <p class="icon-line mb-0"><i class="fa-solid fa-book" aria-hidden="true"></i> Standards: {{ profile.source | linkifyTerms | safe }}</p>
       </div>
 
       {{ toc.html | safe }}
