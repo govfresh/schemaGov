@@ -8,7 +8,12 @@
 //   when both could apply.
 // Either way, only the button's .copy-label text swaps on click, not its
 // full contents, so an icon placed beside the label survives the
-// "Copied!" flash instead of being wiped out by it.
+// "Copied!" message instead of being wiped out by it.
+//
+// "Copied!" stays until the next thing the reader does elsewhere (a click
+// or a focus move), not for a set time, so nobody has to read it in a
+// hurry (WCAG 2.2.3). A hidden status line next to the button says it
+// aloud too, since a changed button name is not always read (4.1.3).
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     var source = btn.dataset.copyTarget
@@ -20,14 +25,28 @@ document.addEventListener('DOMContentLoaded', function () {
     var label = btn.querySelector('.copy-label') || btn;
     if (!source) return;
 
+    var status = document.createElement('span');
+    status.className = 'visually-hidden';
+    status.setAttribute('role', 'status');
+    btn.insertAdjacentElement('afterend', status);
+
     var text = label.textContent;
+    function reset(event) {
+      if (event && btn.contains(event.target)) return;
+      label.textContent = text;
+      status.textContent = '';
+      document.removeEventListener('pointerdown', reset, true);
+      document.removeEventListener('focusin', reset, true);
+    }
     btn.addEventListener('click', function () {
       var value = 'value' in source ? source.value : source.textContent;
       navigator.clipboard.writeText(value).then(function () {
         label.textContent = 'Copied!';
-        setTimeout(function () {
-          label.textContent = text;
-        }, 1500);
+        // Emptied first so a second copy is announced again.
+        status.textContent = '';
+        requestAnimationFrame(function () { status.textContent = 'Copied'; });
+        document.addEventListener('pointerdown', reset, true);
+        document.addEventListener('focusin', reset, true);
       });
     });
   });
