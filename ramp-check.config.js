@@ -10,8 +10,8 @@ export default {
   baseURL: "http://127.0.0.1:8093",
 
   // A page per template: home, about, the spec, the vocabulary and a term,
-  // profiles and a profile, standards and a standard, search and site
-  // index.
+  // profiles and a profile, standards and a standard, search, site
+  // index, glossary and accessibility statement.
   pages: [
     "/",
     "/about/",
@@ -25,6 +25,7 @@ export default {
     "/search/",
     "/site-index/",
     "/glossary/",
+    "/accessibility-statement/",
   ],
 
   // The site has a light and a dark theme, so both are checked. The
@@ -35,9 +36,9 @@ export default {
     viewport: ["mobile", "desktop"],
   },
 
-  // WCAG 2.2 A and AA block; AAA findings warn. Switch to "wcag-aaa" once the
-  // AAA findings are fixed (govfresh-ui plans/wcag-aaa.md).
-  policy: "wcag22-aa",
+  // WCAG 2.2 A, AA and AAA all block (govfresh-ui plans/wcag-aaa.md).
+  // Reading level (3.1.5) stays a warning: archive posts keep their words.
+  policy: "wcag-aaa",
 
   // Primary navigation (govfresh-ui includes/nav.html), for the cross-page
   // consistency check.
@@ -45,6 +46,14 @@ export default {
 
   // Exceptions: every entry has a rule, target, reason, and expiry date.
   allowlist: "./a11y-allowlist.json",
+
+  // Known false alarms, tied to one page and one screen setup each (so they
+  // hide nothing elsewhere): "focus partly hidden" (2.4.12) on a link that
+  // wraps onto a second line inside a sentence. ramp-check samples points in
+  // the link's whole box, which land on the words or link beside it; every
+  // drawn line of the link is fully visible. Entries expire after 180 days.
+  // Re-record with `npx ramp-check baseline` (govfresh-ui plans/wcag-aaa.md).
+  baseline: "./a11y-baseline.json",
 
   // Analytics would count every test visit as a real page view, so block it.
   setup: async (page) => {

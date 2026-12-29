@@ -27,7 +27,7 @@ description: The terms and categories schemaGov defines itself, for concepts no 
 <section class="mb-5">
   <h2 id="{{ c.slug }}">{{ c.name | safe }}</h2>
   <p>{{ c.description | linkifyTerms | inlineCode(profiles.built) | safe }}</p>
-  <p class="small font-secondary mb-3"><span class="text-body-secondary">Definition:</span> <a href="/v1/{{ c.termSegment }}/">{{ c.name }}</a></p>
+  <p class="small font-secondary mb-3"><span class="text-body-secondary">Definition:</span> <a class="gf-target" href="/v1/{{ c.termSegment }}/">{{ c.name }}</a></p>
   <div class="table-responsive" tabindex="0">
     <table class="table align-middle">
       <thead><tr><th style="width:18%">Code</th><th style="width:22%">Name</th><th>Description</th></tr></thead>

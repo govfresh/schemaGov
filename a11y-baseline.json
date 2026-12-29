@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "updated": "2026-12-29",
+  "expiryDays": 180,
+  "entries": [
+    {
+      "key": "/spec/|colorScheme: light, reducedMotion: reduce, viewport: mobile|keyboard|focus-partially-obscured|a",
+      "page": "/spec/",
+      "cell": "colorScheme: light, reducedMotion: reduce, viewport: mobile",
+      "check": "keyboard",
+      "rule": "focus-partially-obscured",
+      "target": "a",
+      "added": "2026-12-29",
+      "expires": "2027-06-27"
+    },
+    {
+      "key": "/spec/|colorScheme: light, reducedMotion: reduce, viewport: desktop|keyboard|focus-partially-obscured|a",
+      "page": "/spec/",
+      "cell": "colorScheme: light, reducedMotion: reduce, viewport: desktop",
+      "check": "keyboard",
+      "rule": "focus-partially-obscured",
+      "target": "a",
+      "added": "2026-12-29",
+      "expires": "2027-06-27"
+    },
+    {
+      "key": "/spec/|colorScheme: dark, reducedMotion: reduce, viewport: mobile|keyboard|focus-partially-obscured|a",
+      "page": "/spec/",
+      "cell": "colorScheme: dark, reducedMotion: reduce, viewport: mobile",
+      "check": "keyboard",
+      "rule": "focus-partially-obscured",
+      "target": "a",
+      "added": "2026-12-29",
+      "expires": "2027-06-27"
+    },
+    {
+      "key": "/spec/|colorScheme: dark, reducedMotion: reduce, viewport: desktop|keyboard|focus-partially-obscured|a",
+      "page": "/spec/",
+      "cell": "colorScheme: dark, reducedMotion: reduce, viewport: desktop",
+      "check": "keyboard",
+      "rule": "focus-partially-obscured",
+      "target": "a",
+      "added": "2026-12-29",
+      "expires": "2027-06-27"
+    }
+  ]
+}

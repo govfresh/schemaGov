@@ -1,0 +1,77 @@
+---
+layout: layouts/base.liquid
+title: Accessibility statement
+description: How well schemaGov works for people with disabilities, and how we check.
+---
+<div class="container hero-xs hero-divider">
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ description }}</p>
+</div>
+
+<div class="container pt-4">
+  <p>This is the accessibility statement for schemaGov, a GovFresh project.</p>
+
+  <h2>Conformance status</h2>
+  <p>The <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">Web Content Accessibility Guidelines (WCAG)</a> set out how to make websites work for people with disabilities. They have three levels: A, <abbr title="Level AA, the middle level of the Web Content Accessibility Guidelines">AA</abbr> and <abbr title="Level AAA, the highest level of the Web Content Accessibility Guidelines">AAA</abbr>.</p>
+  <p>schemaGov is partially conformant with WCAG 2.2 Level AA. Partially conformant means some parts of the site may not fully meet the standard. We have not yet tested every page by hand.</p>
+  <p>We also meet all but one of the Level AAA success criteria that apply to this site.</p>
+
+  <h2>How we check</h2>
+  <ul>
+    <li>Automated checks test one page of each kind for WCAG 2.2 Levels A, AA and AAA. They run in light and dark themes, on phone and desktop screens.</li>
+    <li>Other checks look at every page: color contrast, page structure, link text, reading level and abbreviations.</li>
+    <li>We have not yet tested every page by hand with a screen reader or on a phone.</li>
+  </ul>
+
+  <h2>Level AAA criteria we meet</h2>
+  <ul>
+    <li>1.3.6 Identify Purpose: pages use landmarks, and icons that only decorate are hidden from screen readers.</li>
+    <li>1.4.6 Contrast (Enhanced): text has a contrast ratio of at least 7 to 1, in light and dark themes.</li>
+    <li>1.4.8 Visual Presentation: lines are 80 characters or shorter, line spacing is at least 1.5, text is never justified, and colors follow your device settings.</li>
+    <li>1.4.9 Images of Text (No Exception): the site has no pictures of text.</li>
+    <li>2.1.3 Keyboard (No Exception): everything works with a keyboard, including the copy buttons and the tables and code blocks that scroll sideways.</li>
+    <li>2.2.3 No Timing: nothing has a time limit.</li>
+    <li>2.2.4 Interruptions: messages stay until you do something else, and pages don't change on their own.</li>
+    <li>2.3.2 Three Flashes: nothing flashes.</li>
+    <li>2.3.3 Animation from Interactions: animation turns off when your device asks for reduced motion.</li>
+    <li>2.4.8 Location: every page shows where you are, with breadcrumbs and the current page marked in the menu.</li>
+    <li>2.4.9 Link Purpose (Link Only): link text says where the link goes.</li>
+    <li>2.4.10 Section Headings: headings break up long pages.</li>
+    <li>2.4.12 Focus Not Obscured (Enhanced): nothing covers the part of the page that has keyboard focus.</li>
+    <li>2.4.13 Focus Appearance: the focus outline is solid and 3 pixels thick.</li>
+    <li>2.5.5 Target Size (Enhanced): buttons, menu links and links on a line of their own are at least 44 by 44 pixels.</li>
+    <li>2.5.6 Concurrent Input Mechanisms: you can use a mouse, a keyboard or a touch screen.</li>
+    <li>3.1.3 Unusual Words: the <a href="/glossary/">glossary</a> explains words like <a href="/glossary/#schema">schema</a> and <a href="/glossary/#code-list">code list</a>.</li>
+    <li>3.1.4 Abbreviations: pages spell out each abbreviation the first time it's used, and the glossary lists them.</li>
+    <li>3.2.5 Change on Request: pages only change when you ask, and links open in the same tab.</li>
+    <li>3.3.5 Help: the search box has a hint.</li>
+  </ul>
+
+  <h2>Level AAA criteria we don't meet yet</h2>
+  <ul>
+    <li>3.1.5 Reading Level: pages read at grade 9 or lower, except the site index. It is a list of page names, which scores at grade 11.</li>
+  </ul>
+
+  <p>These don't apply, because the site has no video or audio, no sign-in, no forms that send information, and no words that need help to say:</p>
+  <ul>
+    <li>1.2.6 Sign Language (Prerecorded)</li>
+    <li>1.2.7 Extended Audio Description (Prerecorded)</li>
+    <li>1.2.8 Media Alternative (Prerecorded)</li>
+    <li>1.2.9 Audio-only (Live)</li>
+    <li>1.4.7 Low or No Background Audio</li>
+    <li>2.2.5 Re-authenticating</li>
+    <li>2.2.6 Timeouts</li>
+    <li>3.1.6 Pronunciation</li>
+    <li>3.3.6 Error Prevention (All)</li>
+    <li>3.3.9 Accessible Authentication (Enhanced)</li>
+  </ul>
+
+  <h2>Feedback</h2>
+  <p>If you find a barrier on schemaGov, please let us know:</p>
+  <ul class="gf-targets">
+    <li><a href="https://github.com/govfresh/schemaGov/issues">Report an accessibility barrier on GitHub</a></li>
+  </ul>
+
+  <h2>Date</h2>
+  <p>This statement was last updated on 28 December 2026.</p>
+</div>
