@@ -7,18 +7,12 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/v1/{{ term.path }}/"
 eleventyComputed:
+  crumb_current: "{{ term.code }}"
   title: "{{ term.name | safe }}"
   description: "{{ term.description | safe }}"
 ---
 <div class="container hero-xs">
   <div class="hero-divider pb-3 mb-4">
-    <nav aria-label="Breadcrumb">
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="/vocabulary/">Vocabulary</a></li>
-        <li class="breadcrumb-item"><a href="/v1/{{ term.setSegment }}/">{{ term.setName }}</a></li>
-        <li class="breadcrumb-item active" aria-current="page">{{ term.code }}</li>
-      </ol>
-    </nav>
 
     {% include "page-header.njk" %}
 
