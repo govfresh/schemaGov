@@ -7,6 +7,9 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/profiles/{{ profile.slug }}/"
 eleventyComputed:
+  crumb_label: Profiles
+  crumb_href: /profiles/
+  crumb_current: "{{ profile.name | safe }}"
   title: "{{ profile.name | safe }} profile"
   description: "{{ profile.description | safe }}"
 ---
@@ -69,12 +72,6 @@ eleventyComputed:
   <div class="toc-layout row gap-4">
     <div class="col">
       <div class="hero-divider pb-3 mb-4">
-        <nav aria-label="Breadcrumb">
-          <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/profiles/">Profiles</a></li>
-            <li class="breadcrumb-item active" aria-current="page">{{ profile.name | safe }}</li>
-          </ol>
-        </nav>
         {% include "page-header.njk" %}
 
         <p class="icon-line mt-3 mb-1"><i class="fa-solid fa-diagram-project"></i> Schemas: {{ profile.schemas | length }}</p>

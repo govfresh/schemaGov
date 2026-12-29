@@ -4,6 +4,7 @@
   "description": "A shared vocabulary for government operations, built as a profile of schema.org and established open standards.",
   "type": "module",
   "scripts": {
+    "lint:content": "node scripts/check-content.mjs content _includes SPEC.md ABOUT.md",
     "build": "npx @11ty/eleventy --quiet",
     "start": "npx @11ty/eleventy --serve --quiet",
     "validate": "python3 tools/validate.py examples/example-gov",

@@ -7,6 +7,8 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/v1/{{ entry.spelling }}/"
 eleventyComputed:
+  crumb_label: Vocabulary
+  crumb_href: /vocabulary/
   title: "{{ entry.group.title | safe }}"
   description: "{{ entry.group.description | safe }}"
   canonicalUrl: "/v1/{{ entry.group.canonical }}/"
@@ -16,12 +18,6 @@ eleventyComputed:
 {% set group = entry.group %}
 <div class="container hero-xs">
   <div class="hero-divider pb-3 mb-4">
-    <nav aria-label="Breadcrumb">
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="/vocabulary/">Vocabulary</a></li>
-        <li class="breadcrumb-item active" aria-current="page">{{ group.title }}</li>
-      </ol>
-    </nav>
     <h1>{{ group.title }}</h1>
     {% if group.collision %}
     <p class="small text-body-secondary mb-0">These names differ only by letter case, so they share this page. Each one is a separate term with its own identifier.</p>
