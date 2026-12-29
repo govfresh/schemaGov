@@ -43,7 +43,7 @@ eleventyComputed:
           {% include "page-header.njk" %}
         </div>
 
-        <p class="icon-line mt-3 mb-0"><i class="fa-solid fa-building"></i> Published by: {{ standard.org | safe }}</p>
+        <p class="icon-line mt-3 mb-0"><i class="fa-solid fa-building" aria-hidden="true"></i> Published by: {{ standard.org | safe }}</p>
       </div>
 
       {{ toc.html | safe }}

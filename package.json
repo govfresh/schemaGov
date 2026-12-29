@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "lint:content": "node scripts/check-content.mjs content _includes SPEC.md ABOUT.md",
+    "lint:structure": "node scripts/check-structure.mjs _site",
     "build": "npx @11ty/eleventy --quiet",
     "start": "npx @11ty/eleventy --serve --quiet",
     "validate": "python3 tools/validate.py examples/example-gov",

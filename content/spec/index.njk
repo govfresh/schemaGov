@@ -10,10 +10,10 @@ description: The full technical rules that define how schemaGov data must be str
       <div class="hero-divider pb-3 mb-4">
         {% include "page-header.njk" %}
 
-        <p class="icon-line mt-3 mb-1"><i class="fa-solid fa-tag"></i> Version: {{ site.version }}</p>
-        <p class="icon-line mb-1 text-break"><i class="fa-solid fa-globe"></i> Namespace: {{ site.namespace }}</p>
-        <p class="icon-line mb-1"><i class="fa-solid fa-code"></i> Prefix: {{ site.prefix }}</p>
-        <p class="icon-line mb-0"><i class="fa-solid fa-scale-balanced"></i> Licence: <a href="{{ site.repo }}/blob/main/LICENSE">{{ site.licenseName }}</a> for the vocabulary and schemas, <a href="{{ site.repo }}/blob/main/LICENSE-CODE">MIT</a> for the tooling</p>
+        <p class="icon-line mt-3 mb-1"><i class="fa-solid fa-tag" aria-hidden="true"></i> Version: {{ site.version }}</p>
+        <p class="icon-line mb-1 text-break"><i class="fa-solid fa-globe" aria-hidden="true"></i> Namespace: {{ site.namespace }}</p>
+        <p class="icon-line mb-1"><i class="fa-solid fa-code" aria-hidden="true"></i> Prefix: {{ site.prefix }}</p>
+        <p class="icon-line mb-0"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Licence: <a href="{{ site.repo }}/blob/main/LICENSE">{{ site.licenseName }}</a> for the vocabulary and schemas, <a href="{{ site.repo }}/blob/main/LICENSE-CODE">MIT</a> for the tooling</p>
       </div>
       <div class="post">
         {{ toc.html | safe }}
