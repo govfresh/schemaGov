@@ -78,7 +78,7 @@ there.
 ### 1.4 Adopt the incumbent standard, project into schema.org
 
 schema.org covers roughly half of this domain. Where it has no types — 311, budget,
-procurement — a mature open standard already exists and is in production across many
+[procurement](/glossary/#procurement) — a mature open standard already exists and is in production across many
 countries. schemaGov takes that standard as the **source model** and defines a schema.org
 **projection** for discovery and general-purpose consumers.
 
@@ -91,11 +91,11 @@ of it serves both.
 The model is used across countries, so no country's structures are privileged:
 
 - Identity is **scheme-qualified** (§2). No identifier system is built in.
-- Tiers of government come from an **extensible code list**, not an enumeration of one
+- Tiers of government come from an **extensible [code list](/glossary/#code-list)**, not an enumeration of one
   country's tiers.
 - Names are multilingual. `name` is authoritative; `givenName` / `familyName` are optional,
   because not every naming culture decomposes that way.
-- Language is explicit via `knowsLanguage` (BCP 47) so consumers can select among variants.
+- Language is explicit via `knowsLanguage`, a language tag from Best Current Practice (BCP) 47, so consumers can select among variants.
 
 ### 1.6 Records are retired, not deleted
 
@@ -106,7 +106,7 @@ keep resolving.
 
 ## 2. Identity
 
-Every entity has one `@id`: an absolute, dereferenceable IRI the publisher controls.
+Every entity has one `@id`: an absolute, dereferenceable Internationalized Resource Identifier (IRI), a web address the publisher controls.
 
 ```
 https://{authority}/id/{collection}/{local-id}
@@ -146,7 +146,7 @@ publishers in different countries.
 - `examples/example-gov/` — one coherent, cross-linked fixture set
 - `examples/_invalid/` — deliberately broken fixtures; `tools/check-invalid.py` fails unless each fault is caught
 - `crosswalks/` — mapping tables to the standards being profiled
-- `shapes/` — SHACL, for semantic validation
+- `shapes/` — Shapes Constraint Language (SHACL), for semantic validation
 - `tools/validate.py` — shape + reference-integrity checker
 
 Every profile directory carries the same three artifacts, so the pattern is learned once:
@@ -165,10 +165,10 @@ one, alongside the standard-level mapping tables already in `crosswalks/`.
 
 Two independent tiers.
 
-**Shape** — JSON Schema 2020-12. Required fields, types, enums, `$ref` across profiles. This
-is what publishers run in CI.
+**Shape** — JSON Schema 2020-12, a [schema](/glossary/#schema) language. Required fields, types, enums, `$ref` across profiles. This
+is what publishers run in continuous integration (CI).
 
-**Semantics** — SHACL over expanded JSON-LD, in `shapes/schemaGov.shapes.ttl`, run by
+**Semantics** — SHACL over expanded [JSON-LD](/glossary/#json-ld), in `shapes/schemaGov.shapes.ttl`, run by
 `tools/shacl.py`, which also guards that no code-list value expands into a namespace where it
 is not defined. Checks what a reference resolves **to**, which JSON Schema structurally
 cannot see: a Role pointing at an Organization instead of a Person, `areaServed` pointing at a
@@ -216,7 +216,7 @@ Every profile in the table above is specified, implemented, and validating.
 | `catalog` | `DataCatalog`, `Dataset` | [schema.org](/standards/schema-org/), [DCAT / DCAT-AP](/standards/dcat/) | <span class="badge text-bg-success">implemented</span> |
 | `alerts` | `SpecialAnnouncement` (projection only) | [schema.org](/standards/schema-org/), [CAP 1.2 (OASIS)](/standards/cap/) | <span class="badge text-bg-success">implemented</span> |
 | `permits` | `GovernmentPermit` | [schema.org](/standards/schema-org/), [BLDS](/standards/blds/), national equivalents | <span class="badge text-bg-success">implemented</span> |
-| `elections` | `gs:Election`, `gs:Contest`, `gs:Candidacy`, `PoliticalParty` | [schema.org](/standards/schema-org/), [NIST SP 1500-100](/standards/nist-sp-1500-100/), VIP | <span class="badge text-bg-success">implemented</span> |
+| `elections` | `gs:Election`, `gs:Contest`, `gs:Candidacy`, `PoliticalParty` | [schema.org](/standards/schema-org/), [NIST SP 1500-100](/standards/nist-sp-1500-100/), Voting Information Project (VIP) | <span class="badge text-bg-success">implemented</span> |
 | `services` | `GovernmentService` | [schema.org](/standards/schema-org/), [Open Referral / HSDS](/standards/open-referral-hsds/) | <span class="badge text-bg-success">implemented</span> |
 | `projects` | `gs:Project` (subclass of `Project`), `gs:Milestone`, `Article` | [schema.org](/standards/schema-org/), [OC4IDS](/standards/oc4ids/), [OCDS](/standards/ocds/), [GOV.UK Service Manual](/standards/gds-service-manual/) | <span class="badge text-bg-success">implemented</span> |
 | `policy` | `Legislation` (reused from `code`), `DefinedTerm` | [schema.org](/standards/schema-org/), [ELI](/standards/eli/) | <span class="badge text-bg-success">implemented</span> |
