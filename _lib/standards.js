@@ -12,7 +12,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'schema.org community (Google, Microsoft, Yahoo, Yandex)',
     url: 'https://schema.org',
-    description: 'The general-purpose vocabulary schemaGov is a profile of; every domain projects into it.',
+    description: 'The general vocabulary schemaGov builds on. Every part of schemaGov maps back to it.',
   },
   {
     slug: 'wikidata',
@@ -20,7 +20,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'Wikimedia Foundation',
     url: 'https://www.wikidata.org/wiki/Wikidata:Identifiers',
-    description: 'A free knowledge base whose stable identifiers (QIDs) let schemaGov records join up with any other dataset that also cites Wikidata.',
+    description: 'A free knowledge base. Its fixed IDs (QIDs) let schemaGov records link up with any other data that also uses Wikidata.',
   },
   {
     slug: 'akoma-ntoso',
@@ -28,7 +28,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'OASIS LegalDocML Technical Committee',
     url: 'https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=legaldocml',
-    description: 'An XML standard for marking up the structure of legislative and judicial documents so their internal parts - clauses, provisos, amendments - are machine-readable.',
+    description: 'An XML standard for marking the parts of laws and court papers, such as clauses and amendments, so computers can read them.',
   },
   {
     slug: 'w3c-org',
@@ -36,7 +36,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'W3C',
     url: 'https://www.w3.org/TR/vocab-org/',
-    description: 'A vocabulary for describing organizational structures, changes over time, and the roles people hold within them.',
+    description: 'A vocabulary for how groups are set up, how they change over time, and the roles people hold in them.',
   },
   {
     slug: 'popolo',
@@ -44,7 +44,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'Popolo Project',
     url: 'https://www.popoloproject.com',
-    description: 'An open specification for describing people, organizations, and the memberships and roles that connect them in government and legislative data.',
+    description: 'An open spec for people, groups, and the roles that link them, in data about governments and lawmakers.',
   },
   {
     slug: 'eli',
@@ -52,7 +52,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'Publications Office of the European Union',
     url: 'https://eur-lex.europa.eu/eli-register/about.html',
-    description: 'The European Legislation Identifier, a standard scheme for identifying and citing pieces of national and EU legislation consistently across countries.',
+    description: 'The European Legislation Identifier. It is a shared way to name and cite national and EU laws the same way in every country.',
   },
   {
     slug: 'open-civic-data',
@@ -60,7 +60,7 @@ export const STANDARDS = [
     aliases: ['OCD'],
     org: 'Open Civic Data community',
     url: 'https://opencivicdata.org/',
-    description: 'Conventions, including the OCD Division identifier scheme, for describing political geography and civic entities in a way that works across countries.',
+    description: 'Shared rules, such as the OCD Division IDs, for naming voting areas and public bodies in a way that works in any country.',
   },
   {
     slug: 'open311-georeport-v2',
@@ -68,7 +68,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'Open311 community',
     url: 'https://wiki.open311.org/GeoReport_v2/',
-    description: 'A standard API for submitting and tracking non-emergency service requests, like reporting a pothole, to a local government.',
+    description: 'A standard API for sending and tracking non-emergency requests to a city, like reporting a pothole.',
   },
   {
     slug: 'fiscal-data-package',
@@ -76,7 +76,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'Frictionless Data (Open Knowledge Foundation)',
     url: 'https://specs.frictionlessdata.io/fiscal-data-package/',
-    description: 'A specification for publishing structured, machine-readable government budget and spending data with enough context to compare figures across publishers.',
+    description: 'A spec for publishing budget and spending data that computers can read. It adds enough detail to compare numbers from different places.',
   },
   {
     slug: 'cofog',
@@ -84,7 +84,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'United Nations Statistics Division',
     url: 'https://unstats.un.org/unsd/classifications/Family/Detail/4',
-    description: 'The Classification of the Functions of Government, used to categorize spending by purpose - health, education, defence - so it is comparable across countries.',
+    description: 'The Classification of the Functions of Government. It sorts spending by purpose, such as health, schools or defence, so countries can be compared.',
   },
   {
     slug: 'gfsm-2014',
@@ -92,7 +92,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'International Monetary Fund',
     url: 'https://www.imf.org/external/Pubs/FT/GFS/Manual/2014/gfsfinal.pdf',
-    description: "The IMF's Government Finance Statistics Manual, which classifies government transactions by economic type - salaries, goods, interest - rather than purpose.",
+    description: "The IMF's Government Finance Statistics Manual. It sorts government spending by type, such as pay, goods or interest, not by purpose.",
   },
   {
     slug: 'ocds',
@@ -100,7 +100,7 @@ export const STANDARDS = [
     aliases: ['OCDS'],
     org: 'Open Contracting Partnership',
     url: 'https://standard.open-contracting.org',
-    description: 'A standard for publishing data about every stage of a public contracting process, from planning through award to implementation.',
+    description: 'A standard for publishing data on each step of a public contract, from planning to award to the work itself.',
   },
   {
     slug: 'sdmx',
@@ -108,7 +108,7 @@ export const STANDARDS = [
     aliases: ['Statistical Data and Metadata eXchange'],
     org: 'BIS, ECB, Eurostat, IMF, OECD, UN, World Bank',
     url: 'https://sdmx.org',
-    description: 'The international standard for exchanging statistical data and its definitions. schemaGov maps to it rather than adopting it, because schema.org Observation is the smaller model.',
+    description: 'The world standard for sharing statistics and what they mean. schemaGov maps to it but does not adopt it, because the schema.org Observation is a smaller model.',
   },
   {
     slug: 'dcat',
@@ -116,7 +116,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'W3C; DCAT-AP profile maintained by the European Commission',
     url: 'https://www.w3.org/TR/vocab-dcat-3/',
-    description: 'A vocabulary for describing datasets and data catalogs so they can be discovered and cross-referenced across different portals.',
+    description: 'A vocabulary for describing datasets and data catalogs, so people can find and link them across data portals.',
   },
   {
     slug: 'cap',
@@ -124,7 +124,7 @@ export const STANDARDS = [
     aliases: ['CAP 1.2 (OASIS)'],
     org: 'OASIS Emergency Management Technical Committee',
     url: 'https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html',
-    description: 'A standard for structuring public warning messages so they can be exchanged consistently across every kind of alerting system and media.',
+    description: 'A standard for the shape of public warning messages, so every kind of alert system can share them the same way.',
   },
   {
     slug: 'blds',
@@ -132,7 +132,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'PermitData.org',
     url: 'https://permitdata.org/',
-    description: 'A shared data specification for building and land-development permits, so permit data is comparable across the many local systems that issue them.',
+    description: 'A shared data spec for building and land permits, so permit data from many local systems can be compared.',
   },
   {
     slug: 'nist-sp-1500-100',
@@ -140,7 +140,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'National Institute of Standards and Technology',
     url: 'https://www.nist.gov/itl/voting/1500-100',
-    description: 'A NIST special publication defining a common data format for election results reporting.',
+    description: 'A NIST report that sets a common data format for election results.',
   },
   {
     slug: 'open-referral-hsds',
@@ -148,7 +148,7 @@ export const STANDARDS = [
     aliases: [],
     org: 'Open Referral initiative',
     url: 'https://openreferral.org/',
-    description: 'The Human Services Data Specification, an open standard for describing health, human, and social services so referral directories can share listings.',
+    description: 'The Human Services Data Specification. It is an open standard for listing health and social services, so service directories can share them.',
   },
   {
     slug: 'oc4ids',
@@ -156,7 +156,7 @@ export const STANDARDS = [
     aliases: ['OC4IDS'],
     org: 'Open Contracting Partnership; CoST - the Infrastructure Transparency Initiative',
     url: 'https://standard.open-contracting.org/infrastructure/latest/en/',
-    description: 'A standard for publishing data about infrastructure projects across their whole lifecycle, from identification through completion and maintenance.',
+    description: 'A standard for publishing data on building projects, such as roads and bridges, from the first plan to the finished work and its upkeep.',
   },
   {
     slug: 'gds-service-manual',
@@ -164,7 +164,7 @@ export const STANDARDS = [
     aliases: ['GDS Service Manual'],
     org: 'Government Digital Service (UK)',
     url: 'https://www.gov.uk/service-manual',
-    description: 'Guidance for building government digital services, including the delivery phases of discovery, alpha, beta, live and retirement.',
+    description: 'Advice on building online government services. It covers each stage: discovery, alpha, beta, live and retirement.',
   },
 ]
 

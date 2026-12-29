@@ -24,6 +24,7 @@ export default {
     "/standards/akoma-ntoso/",
     "/search/",
     "/site-index/",
+    "/glossary/",
   ],
 
   // The site has a light and a dark theme, so both are checked. The
