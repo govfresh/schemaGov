@@ -3,10 +3,10 @@ import path from 'node:path'
 import profilesData from './profiles.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
-const DIR = path.join(ROOT, 'examples', 'example-city')
+const DIR = path.join(ROOT, 'examples', 'example-gov')
 
 /**
- * One real example per schema, pulled from the example-city fixture set and
+ * One real example per schema, pulled from the example-gov fixture set and
  * grouped by the profile page section it belongs on — shown inline there
  * instead of on a separate examples page, so a schema's fields and a worked
  * instance of it are never more than a scroll apart.

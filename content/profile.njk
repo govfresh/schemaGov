@@ -16,8 +16,8 @@ eleventyComputed:
 {% set schemasHtml %}
 {% for s in profile.schemas %}
 <section class="mb-5">
-  <h2 id="{{ s.slug }}">{{ s.title | safe }}</h2>
-  <p>{{ s.description | linkifyTerms | inlineCode(profiles.built) | safe }}</p>
+  <h2 id="{{ s.slug }}" class="text-break">{{ s.title | safe }}</h2>
+  <p class="text-break">{{ s.description | linkifyTerms | inlineCode(profiles.built) | safe }}</p>
   {% if s.standards | length %}
   <p class="icon-line mb-3"><i class="fa-solid fa-book" aria-hidden="true"></i> Standards: {% for st in s.standards %}<a href="/standards/{{ st.slug }}/">{{ st.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
   {% endif %}
@@ -53,7 +53,7 @@ eleventyComputed:
           <div class="d-flex justify-content-end p-2">
             <button class="btn btn-secondary btn-sm" type="button" data-copy data-copy-target="#ex-{{ s.slug }}-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" style="width:0.85em;height:0.85em;vertical-align:-0.05em;margin-right:0.35em;"><path d="M208 0h124.1C344.8 0 357 5.1 366 14.1L433.9 82c9 9 14.1 21.2 14.1 33.9V336c0 26.5-21.5 48-48 48H208c-26.5 0-48-21.5-48-48V48c0-26.5 21.5-48 48-48zM48 128h80v64H64v256h192v-32h64v48c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V176c0-26.5 21.5-48 48-48z"/></svg><span class="copy-label">Copy</span></button>
           </div>
-          <pre class="mb-0 p-3"><code id="ex-{{ s.slug }}-code" class="language-json">{{ ex[0].raw | highlight("json") | safe }}</code></pre>
+          <pre class="mb-0 p-3" tabindex="0" role="region" aria-label="{{ s.title }} example" style="--gf-focus-offset: calc(var(--gf-focus-width) * -1)"><code id="ex-{{ s.slug }}-code" class="language-json">{{ ex[0].raw | highlight("json") | safe }}</code></pre>
         </div>
       </div>
     </div>
