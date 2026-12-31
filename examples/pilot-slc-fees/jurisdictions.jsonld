@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.govfresh.com/v1/context.jsonld",
+  "@graph": [
+    {
+      "@id": "https://www.slc.gov/id/jurisdiction/salt-lake-city",
+      "@type": "City",
+      "name": "Salt Lake City",
+      "governmentLevel": "municipal",
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "gs:local",
+          "value": "salt-lake-city"
+        }
+      ]
+    }
+  ]
+}

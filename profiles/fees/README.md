@@ -1,6 +1,6 @@
 # `fees` profile — Fees and fee schedules
 
-**Status:** implemented, pilot pending · **Depends on:** `_core`, `code` · **Standard:** [Open Referral / HSDS](https://docs.openreferral.org), [CPSV-AP](https://semiceu.github.io/CPSV-AP/releases/3.2.0/) · **schema.org:** `UnitPriceSpecification`, `CompoundPriceSpecification`
+**Status:** implemented, tested on Salt Lake City's schedule · **Depends on:** `_core`, `code` · **Standard:** [Open Referral / HSDS](https://docs.openreferral.org), [CPSV-AP](https://semiceu.github.io/CPSV-AP/releases/3.2.0/) · **schema.org:** `UnitPriceSpecification`, `CompoundPriceSpecification`
 
 ## The gap this fills
 
@@ -49,6 +49,7 @@ list its fees. Each fee names its schedule with `isPartOf`.
 | 55% of another fee | `percentage` 55 and `percentageOf` |
 | 3.2% of project value | `percentage` 3.2 and `unitText` |
 | Minimum or cap | `minPrice` or `maxPrice` |
+| "Up to $0.25 per kWh" | `maxPrice` 0.25 and `unitText`, with no `price` |
 | Two-hour minimum at $195 | `price` 195, `unitText` "hour", `minPrice` 390 |
 | Tier by value | `eligibleTransactionVolume` |
 | Tier by count or size | `eligibleQuantity` |
@@ -70,6 +71,9 @@ is two parts, and "$670 plus $9 for each $1,000 over $25,000" is a base with no 
 with one.
 
 A cap or minimum on the whole price goes beside `priceComponent`, not inside a part.
+
+`minPrice` and `maxPrice` beside a `price` or `percentage` limit the **total**. On their own, they limit
+the **rate** for one `unitText`.
 
 Publish each tier's base as printed. Do not work it out from the tier below. Printed rates are often
 rounded, and the sums drift.
@@ -102,5 +106,6 @@ make a difference normal.
 - **Taxes and utility rates** are out of scope. Water and sewer rates depend on formulas and past use.
 - **Fines** may be listed as fees, because many schedules mix them. Give them a `category` such as
   "Fines and penalties".
-- **No real publisher's schedule is committed yet.** The model was tested by hand on fees from six US
-  schedules and on England's planning fees. A pilot is next.
+- **One real pilot.** `examples/pilot-slc-fees` holds part of Salt Lake City's schedule, and its README
+  lists what did not fit. The model was also tested by hand on fees from six US schedules and on
+  England's planning fees.

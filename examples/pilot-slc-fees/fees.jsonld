@@ -1,0 +1,3425 @@
+{
+  "@context": "https://schema.govfresh.com/v1/context.jsonld",
+  "@graph": [
+    {
+      "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+      "@type": "FeeSchedule",
+      "name": "Consolidated Fee Schedule",
+      "description": "A selection of the fees in the city's schedule.",
+      "url": "https://tools.slc.gov/feeschedule/",
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "relatedLegislation": [
+        {
+          "@id": "https://www.slc.gov/id/ordinance/2026-55",
+          "name": "Ordinance 2026-55"
+        }
+      ],
+      "dateModified": "2026-11-23"
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/base-business-license-fee",
+      "@type": "Fee",
+      "name": "Base business license fee",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Home occupation",
+          "price": 153,
+          "priceCurrency": "USD",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Home occupation",
+          "price": 157,
+          "priceCurrency": "USD",
+          "validFrom": "2026-09-01"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Commercial",
+          "price": 193,
+          "priceCurrency": "USD",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Commercial",
+          "price": 198,
+          "priceCurrency": "USD",
+          "validFrom": "2026-09-01"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Booth rental",
+          "price": 193,
+          "priceCurrency": "USD",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Booth rental",
+          "price": 198,
+          "priceCurrency": "USD",
+          "validFrom": "2026-09-01"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Residential rental",
+          "price": 193,
+          "priceCurrency": "USD",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Residential rental",
+          "price": 198,
+          "priceCurrency": "USD",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.04.070"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/business-license-employee-fee",
+      "@type": "Fee",
+      "name": "Business license employee fee",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 28,
+          "priceCurrency": "USD",
+          "unitText": "employee per year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 29,
+          "priceCurrency": "USD",
+          "unitText": "employee per year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "description": "For a business with more than one employee."
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/amusement-device-license",
+      "@type": "Fee",
+      "name": "Amusement device license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 5,
+          "priceCurrency": "USD",
+          "unitText": "device per year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 5,
+          "priceCurrency": "USD",
+          "unitText": "device per year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.70.040"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/auctioneer-license",
+      "@type": "Fee",
+      "name": "Auctioneer license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 165,
+          "priceCurrency": "USD",
+          "unitText": "auctioneer",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 170,
+          "priceCurrency": "USD",
+          "unitText": "auctioneer",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.16.060"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/transient-auction-house-license",
+      "@type": "Fee",
+      "name": "Transient auction house license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 311,
+          "priceCurrency": "USD",
+          "unitText": "day",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 320,
+          "priceCurrency": "USD",
+          "unitText": "day",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.16.180"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/auto-dealer-license",
+      "@type": "Fee",
+      "name": "Auto dealer license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 75,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 77,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.76.120"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/alcohol-license-banquet-or-catering",
+      "@type": "Fee",
+      "name": "Alcohol license, banquet or catering",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 292,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 300,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.90.010"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/alcohol-license-bar-or-tavern",
+      "@type": "Fee",
+      "name": "Alcohol license, bar or tavern",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 441,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 452,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.90.010"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/alcohol-license-microbrew-pub",
+      "@type": "Fee",
+      "name": "Alcohol license, microbrew pub",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 311,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 319,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.90.010"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/alcohol-license-reception-or-event-center",
+      "@type": "Fee",
+      "name": "Alcohol license, reception or event center",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 310,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.90.010"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/alcohol-license-restaurant",
+      "@type": "Fee",
+      "name": "Alcohol license, restaurant",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 311,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 319,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.90.010"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/alcohol-license-retail",
+      "@type": "Fee",
+      "name": "Alcohol license, retail",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 394,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 404,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.90.010"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/alcohol-license-single-event",
+      "@type": "Fee",
+      "name": "Alcohol license, single event",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 311,
+          "priceCurrency": "USD",
+          "unitText": "event",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 319,
+          "priceCurrency": "USD",
+          "unitText": "event",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.90.010"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/childcare-facility-license",
+      "@type": "Fee",
+      "name": "Childcare facility license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 165,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 170,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.76.120"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/construction-business-license",
+      "@type": "Fee",
+      "name": "Construction business license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 34,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 34,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.76.120"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/grocery-or-convenience-store-license",
+      "@type": "Fee",
+      "name": "Grocery or convenience store license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 165,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 170,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.76.120"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/hardware-store-license",
+      "@type": "Fee",
+      "name": "Hardware store license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 165,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 170,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.76.120"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/restaurant-or-caf-license",
+      "@type": "Fee",
+      "name": "Restaurant or café license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 124,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 128,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.76.120"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/live-theater-license",
+      "@type": "Fee",
+      "name": "Live theater license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 165,
+          "priceCurrency": "USD",
+          "unitText": "exhibition room per year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 170,
+          "priceCurrency": "USD",
+          "unitText": "exhibition room per year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.90.010"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/pawnbroker-license",
+      "@type": "Fee",
+      "name": "Pawnbroker license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 2069,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 2122,
+          "priceCurrency": "USD",
+          "unitText": "year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.48.030"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/hotel-room-fee",
+      "@type": "Fee",
+      "name": "Hotel room fee",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 11,
+          "priceCurrency": "USD",
+          "unitText": "room per year",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 11,
+          "priceCurrency": "USD",
+          "unitText": "room per year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.56.040"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/bed-and-breakfast-room-fee",
+      "@type": "Fee",
+      "name": "Bed and breakfast room fee",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 11,
+          "priceCurrency": "USD",
+          "unitText": "room per year",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.56.040"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/solicitor-license",
+      "@type": "Fee",
+      "name": "Solicitor license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 165,
+          "priceCurrency": "USD",
+          "unitText": "person",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 169,
+          "priceCurrency": "USD",
+          "unitText": "person",
+          "validFrom": "2026-09-01"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.64.280"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/shared-mobility-device-fee",
+      "@type": "Fee",
+      "name": "Shared mobility device fee",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 35,
+          "priceCurrency": "USD",
+          "unitText": "device",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 35,
+          "priceCurrency": "USD",
+          "unitText": "device",
+          "validFrom": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/shared-mobility-ride-fee",
+      "@type": "Fee",
+      "name": "Shared mobility ride fee",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 0.2,
+          "priceCurrency": "USD",
+          "unitText": "ride",
+          "validThrough": "2026-08-31"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 0.2,
+          "priceCurrency": "USD",
+          "unitText": "ride",
+          "validFrom": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/beer-sales-application-fee",
+      "@type": "Fee",
+      "name": "Beer sales application fee",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.51.030"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/vehicle-booting-business-license",
+      "@type": "Fee",
+      "name": "Vehicle booting business license",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "percentage": 100,
+          "percentageOf": [
+            {
+              "@id": "https://www.slc.gov/id/fee/base-business-license-fee",
+              "name": "Base business license fee"
+            }
+          ]
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.76.120"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/ice-cream-truck-operator-application-fee",
+      "@type": "Fee",
+      "name": "Ice cream truck operator application fee",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "USD",
+          "maxPrice": 31
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.64.580"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/license-that-needs-a-special-public-hearing",
+      "@type": "Fee",
+      "name": "License that needs a special public hearing",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "validThrough": "2026-08-31",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 76,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Actual cost",
+              "chargeBasis": "actualCost",
+              "description": "What the hearing costs the city."
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "validFrom": "2026-09-01",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 77,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Actual cost",
+              "chargeBasis": "actualCost",
+              "description": "What the hearing costs the city."
+            }
+          ]
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.02.240"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/rental-dwelling-license-per-unit",
+      "@type": "Fee",
+      "name": "Rental dwelling license, per unit",
+      "category": "Business Licensing",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "With Good Landlord certification",
+          "price": 35,
+          "priceCurrency": "USD",
+          "unitText": "rental unit"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Without Good Landlord certification",
+          "price": 342,
+          "priceCurrency": "USD",
+          "unitText": "rental unit"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 5.14.040"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/burial-rights",
+      "@type": "Fee",
+      "name": "Burial rights",
+      "category": "Cemetery",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Resident, adult",
+          "price": 1758,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Resident, infant",
+          "price": 879,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Non-resident, adult",
+          "price": 2489,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Non-resident, infant",
+          "price": 1244,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 15.24.120"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/cemetery-continuing-care-fee",
+      "@type": "Fee",
+      "name": "Cemetery continuing care fee",
+      "category": "Cemetery",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Resident, adult",
+          "price": 726,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Resident, infant",
+          "price": 363,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Non-resident, adult",
+          "price": 1289,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Non-resident, infant",
+          "price": 644,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 15.24.120"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/transfer-of-burial-rights",
+      "@type": "Fee",
+      "name": "Transfer of burial rights",
+      "category": "Cemetery",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 234,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 15.24.180"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/opening-and-closing-a-single-grave",
+      "@type": "Fee",
+      "name": "Opening and closing a single grave",
+      "category": "Cemetery",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Resident, adult",
+          "price": 1172,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Resident, infant",
+          "price": 703,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Non-resident, adult",
+          "price": 1676,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Non-resident, infant",
+          "price": 1142,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 15.24.290"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/opening-and-closing-for-cremated-remains",
+      "@type": "Fee",
+      "name": "Opening and closing for cremated remains",
+      "category": "Cemetery",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Resident",
+          "price": 586,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Non-resident",
+          "price": 820,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 15.24.290"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/cemetery-after-hours-surcharge",
+      "@type": "Fee",
+      "name": "Cemetery after-hours surcharge",
+      "category": "Cemetery",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "After 4 p.m. on any day",
+          "price": 437,
+          "priceCurrency": "USD",
+          "unitText": "hour"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Saturday",
+          "price": 469,
+          "priceCurrency": "USD",
+          "unitText": "day"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Sunday or holiday",
+          "price": 437,
+          "priceCurrency": "USD",
+          "unitText": "hour"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 15.24.290"
+      ],
+      "description": "Added to the opening and closing fee."
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/building-boarding-administrative-cost",
+      "@type": "Fee",
+      "name": "Building boarding administrative cost",
+      "category": "Community and Neighborhoods",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 500,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Actual cost",
+              "chargeBasis": "actualCost",
+              "description": "What the city spends to board or secure the building."
+            }
+          ]
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.48.100"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/boarded-building-registration",
+      "@type": "Fee",
+      "name": "Boarded building registration",
+      "category": "Community and Neighborhoods",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Residential, years 1 and 2",
+          "price": 3000,
+          "priceCurrency": "USD",
+          "unitText": "parcel",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitText": "year"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Residential, years 3 to 5",
+          "price": 6000,
+          "priceCurrency": "USD",
+          "unitText": "parcel",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 3,
+            "maxValue": 5,
+            "unitText": "year"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Residential, year 6 or later",
+          "price": 9000,
+          "priceCurrency": "USD",
+          "unitText": "parcel",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 6,
+            "unitText": "year"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Nonresidential, years 1 and 2",
+          "price": 6000,
+          "priceCurrency": "USD",
+          "unitText": "parcel",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitText": "year"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Nonresidential, years 3 to 5",
+          "price": 9000,
+          "priceCurrency": "USD",
+          "unitText": "parcel",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 3,
+            "maxValue": 5,
+            "unitText": "year"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Nonresidential, year 6 or later",
+          "price": 14000,
+          "priceCurrency": "USD",
+          "unitText": "parcel",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 6,
+            "unitText": "year"
+          }
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.48.215"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/stop-work-order-violation",
+      "@type": "Fee",
+      "name": "Stop work order violation",
+      "category": "Community and Neighborhoods",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 250,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.24.040.B"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/building-condition-violation",
+      "@type": "Fee",
+      "name": "Building condition violation",
+      "category": "Community and Neighborhoods",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Substandard condition",
+          "price": 50,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Hazardous condition",
+          "price": 100,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Imminent danger condition",
+          "price": 250,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.50.100.D"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/building-permit-fee",
+      "@type": "Fee",
+      "name": "Building permit fee",
+      "category": "Community and Neighborhoods",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Valued from $0.01 to $500.00",
+          "price": 55.97,
+          "priceCurrency": "USD",
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 0.01,
+            "maxPrice": 500,
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Valued from $500.01 to $2,000.00",
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 500.01,
+            "maxPrice": 2000,
+            "priceCurrency": "USD"
+          },
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 55.97,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional $100 or fraction",
+              "price": 4,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 100,
+                "unitText": "USD"
+              },
+              "billingIncrement": 100,
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 500,
+                "maxPrice": 2000,
+                "priceCurrency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Valued from $2,000.01 to $25,000.00",
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 2000.01,
+            "maxPrice": 25000,
+            "priceCurrency": "USD"
+          },
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 115.97,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional $1,000 or fraction",
+              "price": 20,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1000,
+                "unitText": "USD"
+              },
+              "billingIncrement": 1000,
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 2000,
+                "maxPrice": 25000,
+                "priceCurrency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Valued from $25,000.01 to $50,000.00",
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 25000.01,
+            "maxPrice": 50000,
+            "priceCurrency": "USD"
+          },
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 575.97,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional $1,000 or fraction",
+              "price": 14,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1000,
+                "unitText": "USD"
+              },
+              "billingIncrement": 1000,
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 25000,
+                "maxPrice": 50000,
+                "priceCurrency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Valued from $50,000.01 to $100,000.00",
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 50000.01,
+            "maxPrice": 100000,
+            "priceCurrency": "USD"
+          },
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 925.97,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional $1,000 or fraction",
+              "price": 10,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1000,
+                "unitText": "USD"
+              },
+              "billingIncrement": 1000,
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 50000,
+                "maxPrice": 100000,
+                "priceCurrency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Valued from $100,000.01 to $500,000.00",
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 100000.01,
+            "maxPrice": 500000,
+            "priceCurrency": "USD"
+          },
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 1425.97,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional $1,000 or fraction",
+              "price": 8,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1000,
+                "unitText": "USD"
+              },
+              "billingIncrement": 1000,
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 100000,
+                "maxPrice": 500000,
+                "priceCurrency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Valued from $500,000.01 to $1,000,000.00",
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 500000.01,
+            "maxPrice": 1000000,
+            "priceCurrency": "USD"
+          },
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 4625.97,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional $1,000 or fraction",
+              "price": 7,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1000,
+                "unitText": "USD"
+              },
+              "billingIncrement": 1000,
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 500000,
+                "maxPrice": 1000000,
+                "priceCurrency": "USD"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Valued from $1,000,000.01",
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 1000000.01,
+            "priceCurrency": "USD"
+          },
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 8125.97,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional $1,000 or fraction",
+              "price": 5,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1000,
+                "unitText": "USD"
+              },
+              "billingIncrement": 1000,
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 1000000,
+                "priceCurrency": "USD"
+              }
+            }
+          ]
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.32.035"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/demolition-permit-application-fee",
+      "@type": "Fee",
+      "name": "Demolition permit application fee",
+      "category": "Community and Neighborhoods",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "5 to 2,000 square feet",
+          "price": 100,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 5,
+            "maxValue": 2000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "2,001 to 4,000 square feet",
+          "price": 117,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 2001,
+            "maxValue": 4000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "4,001 to 6,000 square feet",
+          "price": 134,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 4001,
+            "maxValue": 6000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "6,001 to 8,000 square feet",
+          "price": 184,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 6001,
+            "maxValue": 8000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "8,001 to 10,000 square feet",
+          "price": 201,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 8001,
+            "maxValue": 10000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "10,001 to 12,000 square feet",
+          "price": 251,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 10001,
+            "maxValue": 12000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "12,001 to 14,000 square feet",
+          "price": 301,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 12001,
+            "maxValue": 14000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "14,001 to 16,000 square feet",
+          "price": 351,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 14001,
+            "maxValue": 16000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "16,001 to 18,000 square feet",
+          "price": 401,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 16001,
+            "maxValue": 18000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "18,001 to 20,000 square feet",
+          "price": 443,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 18001,
+            "maxValue": 20000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "20,001 to 22,000 square feet",
+          "price": 502,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 20001,
+            "maxValue": 22000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "22,001 to 24,000 square feet",
+          "price": 568,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 22001,
+            "maxValue": 24000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "24,001 to 26,000 square feet",
+          "price": 619,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 24001,
+            "maxValue": 26000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "26,001 to 28,000 square feet",
+          "price": 686,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 26001,
+            "maxValue": 28000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "28,001 to 30,000 square feet",
+          "price": 752,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 28001,
+            "maxValue": 30000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "30,001 to 32,000 square feet",
+          "price": 811,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 30001,
+            "maxValue": 32000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Over 32,000 square feet",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 32001,
+            "unitText": "square foot"
+          },
+          "description": "$17 for each 500 square feet over 32,000. The schedule does not say what this is added to, so no total is given."
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.64.030"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/pre-demolition-salvage-permit",
+      "@type": "Fee",
+      "name": "Pre-demolition salvage permit",
+      "category": "Community and Neighborhoods",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "percentage": 20,
+          "percentageOf": [
+            {
+              "@id": "https://www.slc.gov/id/fee/demolition-permit-application-fee",
+              "name": "Demolition permit application fee"
+            }
+          ]
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.64.030"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/shallow-trenching-permit",
+      "@type": "Fee",
+      "name": "Shallow trenching permit",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 0.29,
+          "priceCurrency": "USD",
+          "unitText": "linear foot",
+          "minPrice": 2900
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.400"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/excavation-permit-hard-surface",
+      "@type": "Fee",
+      "name": "Excavation permit, hard surface",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "April 1 to November 15",
+          "price": 0.46,
+          "priceCurrency": "USD",
+          "unitText": "square foot",
+          "minPrice": 225
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "November 16 to March 31",
+          "price": 0.46,
+          "priceCurrency": "USD",
+          "unitText": "square foot",
+          "minPrice": 300
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.400"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/excavation-permit-soft-surface",
+      "@type": "Fee",
+      "name": "Excavation permit, soft surface",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "April 1 to November 15",
+          "price": 0.3,
+          "priceCurrency": "USD",
+          "unitText": "square foot",
+          "minPrice": 150
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "November 16 to March 31",
+          "price": 0.3,
+          "priceCurrency": "USD",
+          "unitText": "square foot",
+          "minPrice": 175
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.400"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/excavation-permit-in-a-restricted-area",
+      "@type": "Fee",
+      "name": "Excavation permit in a restricted area",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "percentage": 200,
+          "percentageOf": [
+            {
+              "@id": "https://www.slc.gov/id/fee/shallow-trenching-permit",
+              "name": "Shallow trenching permit"
+            },
+            {
+              "@id": "https://www.slc.gov/id/fee/excavation-permit-hard-surface",
+              "name": "Excavation permit, hard surface"
+            },
+            {
+              "@id": "https://www.slc.gov/id/fee/excavation-permit-soft-surface",
+              "name": "Excavation permit, soft surface"
+            }
+          ],
+          "description": "Twice the excavation fee that applies."
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.400"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/sidewalk-or-driveway-approach-permit",
+      "@type": "Fee",
+      "name": "Sidewalk or driveway approach permit",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "April 1 to November 15",
+          "price": 0.46,
+          "priceCurrency": "USD",
+          "unitText": "square foot",
+          "minPrice": 249
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "November 16 to March 31",
+          "price": 0.46,
+          "priceCurrency": "USD",
+          "unitText": "square foot",
+          "minPrice": 311
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.405"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/curb-and-gutter-permit",
+      "@type": "Fee",
+      "name": "Curb and gutter permit",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 3,
+          "priceCurrency": "USD",
+          "unitText": "linear foot"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.405"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/pre-notification-mailer",
+      "@type": "Fee",
+      "name": "Pre-notification mailer",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "chargeBasis": "setElsewhere",
+          "description": "First-class postage, set by the US Postal Service."
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.036"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/dumpster-or-storage-pod-in-the-public-way",
+      "@type": "Fee",
+      "name": "Dumpster or storage pod in the public way",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Short term",
+          "price": 55,
+          "priceCurrency": "USD",
+          "unitText": "week"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Long term",
+          "price": 218,
+          "priceCurrency": "USD",
+          "unitText": "month"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.410"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/sidewalk-canopy-permit",
+      "@type": "Fee",
+      "name": "Sidewalk canopy permit",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Short term",
+          "price": 21,
+          "priceCurrency": "USD",
+          "unitText": "week"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Long term",
+          "price": 87,
+          "priceCurrency": "USD",
+          "unitText": "month"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.410"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/sidewalk-closure-permit",
+      "@type": "Fee",
+      "name": "Sidewalk closure permit",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Short term",
+          "price": 210,
+          "priceCurrency": "USD",
+          "unitText": "week"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Long term",
+          "price": 840,
+          "priceCurrency": "USD",
+          "unitText": "month"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.410"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/travel-lane-closure-permit",
+      "@type": "Fee",
+      "name": "Travel lane closure permit",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Short term",
+          "price": 300,
+          "priceCurrency": "USD",
+          "unitText": "week"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Long term",
+          "price": 1200,
+          "priceCurrency": "USD",
+          "unitText": "month"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.410"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/bike-lane-closure-permit",
+      "@type": "Fee",
+      "name": "Bike lane closure permit",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Short term",
+          "price": 125,
+          "priceCurrency": "USD",
+          "unitText": "week"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Long term",
+          "price": 500,
+          "priceCurrency": "USD",
+          "unitText": "month"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 14.32.410"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/fire-impact-fee",
+      "@type": "Fee",
+      "name": "Fire impact fee",
+      "category": "Impact Fees",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Single family",
+          "price": 171,
+          "priceCurrency": "USD",
+          "unitText": "dwelling unit"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Multi-family",
+          "price": 171,
+          "priceCurrency": "USD",
+          "unitText": "dwelling unit"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Office",
+          "price": 53,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Industrial",
+          "price": 25,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Commercial or retail",
+          "price": 250,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.98.160"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/park-impact-fee",
+      "@type": "Fee",
+      "name": "Park impact fee",
+      "category": "Impact Fees",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Single family",
+          "price": 5173,
+          "priceCurrency": "USD",
+          "unitText": "dwelling unit"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Multi-family",
+          "price": 3078,
+          "priceCurrency": "USD",
+          "unitText": "dwelling unit"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Office",
+          "price": 0,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Industrial",
+          "price": 0,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Commercial or retail",
+          "price": 0,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.98.090"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/police-impact-fee",
+      "@type": "Fee",
+      "name": "Police impact fee",
+      "category": "Impact Fees",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Single family",
+          "price": 59,
+          "priceCurrency": "USD",
+          "unitText": "dwelling unit"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Multi-family",
+          "price": 59,
+          "priceCurrency": "USD",
+          "unitText": "dwelling unit"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Office",
+          "price": 20,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Industrial",
+          "price": 10,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Commercial or retail",
+          "price": 86,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.98.160"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/transportation-impact-fee",
+      "@type": "Fee",
+      "name": "Transportation impact fee",
+      "category": "Impact Fees",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Single family",
+          "price": 429,
+          "priceCurrency": "USD",
+          "unitText": "dwelling unit"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Multi-family",
+          "price": 242,
+          "priceCurrency": "USD",
+          "unitText": "dwelling unit"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Office",
+          "price": 498,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Industrial",
+          "price": 290,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Commercial or retail",
+          "price": 1955,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 1000,
+            "unitText": "square foot"
+          }
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.98.090"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/storm-water-impact-fee",
+      "@type": "Fee",
+      "name": "Storm water impact fee",
+      "category": "Impact Fees",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 374,
+          "priceCurrency": "USD",
+          "referenceQuantity": {
+            "@type": "QuantitativeValue",
+            "value": 0.25,
+            "unitText": "acre"
+          }
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 17.81.400"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/independent-impact-fee-calculation-deposit",
+      "@type": "Fee",
+      "name": "Independent impact fee calculation deposit",
+      "category": "Impact Fees",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 150,
+          "priceCurrency": "USD",
+          "chargeBasis": "depositAgainstCost",
+          "description": "The final amount can be higher or lower, based on what the work costs."
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 18.98.160"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/parking-meter-rate",
+      "@type": "Fee",
+      "name": "Parking meter rate",
+      "category": "Parking and Traffic",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Monday to Saturday, 8 a.m. to 10 p.m.",
+          "price": 3.5,
+          "priceCurrency": "USD",
+          "unitText": "hour"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 12.56.170"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/electric-vehicle-charging",
+      "@type": "Fee",
+      "name": "Electric vehicle charging",
+      "category": "Parking and Traffic",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "USD",
+          "unitText": "kilowatt-hour",
+          "maxPrice": 0.25
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 12.56.600"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/library-parking",
+      "@type": "Fee",
+      "name": "Library parking",
+      "category": "Parking and Traffic",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "priceCurrency": "USD",
+          "maxPrice": 12,
+          "description": "The most charged in one day. Library patrons can get more free time.",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "First half hour",
+              "price": 0,
+              "priceCurrency": "USD",
+              "eligibleQuantity": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0.5,
+                "unitText": "hour"
+              }
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each half hour after that",
+              "price": 1.5,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 0.5,
+                "unitText": "hour"
+              },
+              "eligibleQuantity": {
+                "@type": "QuantitativeValue",
+                "minValue": 0.5,
+                "unitText": "hour"
+              }
+            }
+          ]
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 12.56.580"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/vehicle-relocation-fee",
+      "@type": "Fee",
+      "name": "Vehicle relocation fee",
+      "category": "Parking and Traffic",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Small",
+          "price": 80,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "maxValue": 10000,
+            "unitText": "pound"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Medium",
+          "price": 110,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 10001,
+            "maxValue": 26000,
+            "unitText": "pound"
+          }
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Large",
+          "price": 140,
+          "priceCurrency": "USD",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 26001,
+            "unitText": "pound"
+          }
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 12.56.540"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/business-parking-permit",
+      "@type": "Fee",
+      "name": "Business parking permit",
+      "category": "Parking and Traffic",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 500,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 12.56.580"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/traffic-school",
+      "@type": "Fee",
+      "name": "Traffic school",
+      "category": "Parking and Traffic",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Standard",
+          "price": 65,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Tier II",
+          "price": 90,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Tier III",
+          "price": 105,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 12.8.150"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/fingerprinting",
+      "@type": "Fee",
+      "name": "Fingerprinting",
+      "category": "Police",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Under age 65",
+          "price": 15,
+          "priceCurrency": "USD",
+          "unitText": "card"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Age 65 or older",
+          "price": 0,
+          "priceCurrency": "USD",
+          "unitText": "card"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 2.10.010"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/police-photos",
+      "@type": "Fee",
+      "name": "Police photos",
+      "category": "Police",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "First 100 photos",
+              "price": 20,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional 100 photos",
+              "price": 10,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 100,
+                "unitText": "photo"
+              },
+              "eligibleQuantity": {
+                "@type": "QuantitativeValue",
+                "minValue": 100,
+                "unitText": "photo"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/police-tow-base-rate",
+      "@type": "Fee",
+      "name": "Police tow, base rate",
+      "category": "Police",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Light duty",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "maxValue": 10000,
+            "unitText": "pound"
+          },
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 205,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional 15 minutes",
+              "price": 36.25,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 0.25,
+                "unitText": "hour"
+              },
+              "description": "The schedule does not say how long the base rate covers."
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Medium duty",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 10001,
+            "maxValue": 26000,
+            "unitText": "pound"
+          },
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 341,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional 15 minutes",
+              "price": 60,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 0.25,
+                "unitText": "hour"
+              },
+              "description": "The schedule does not say how long the base rate covers."
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Heavy duty",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 26001,
+            "unitText": "pound"
+          },
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 422,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional 15 minutes",
+              "price": 75,
+              "priceCurrency": "USD",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 0.25,
+                "unitText": "hour"
+              },
+              "description": "The schedule does not say how long the base rate covers."
+            }
+          ]
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 12.96.025"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/candidate-filing-fee",
+      "@type": "Fee",
+      "name": "Candidate filing fee",
+      "category": "Records and Elections",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Mayor",
+          "price": 476,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "City council",
+          "price": 114,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 2.68.010"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/staff-time-for-a-public-records-request",
+      "@type": "Fee",
+      "name": "Staff time for a public records request",
+      "category": "Records and Elections",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "First 15 minutes",
+              "price": 0,
+              "priceCurrency": "USD",
+              "eligibleQuantity": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 0.25,
+                "unitText": "hour"
+              }
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "After the first 15 minutes",
+              "price": 25,
+              "priceCurrency": "USD",
+              "unitText": "hour",
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1,
+                "unitText": "hour"
+              },
+              "billingIncrement": 0.25,
+              "eligibleQuantity": {
+                "@type": "QuantitativeValue",
+                "minValue": 0.25,
+                "unitText": "hour"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/paper-copy-of-a-public-record",
+      "@type": "Fee",
+      "name": "Paper copy of a public record",
+      "category": "Records and Elections",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 0.1,
+          "priceCurrency": "USD",
+          "unitText": "copy"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 2.64.040"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/mylar-or-vellum-print",
+      "@type": "Fee",
+      "name": "Mylar or vellum print",
+      "category": "Records and Elections",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "24 by 36 inches",
+          "priceCurrency": "USD",
+          "maxPrice": 6
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Larger than 24 by 36 inches",
+          "priceCurrency": "USD",
+          "unitText": "square foot",
+          "maxPrice": 2
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 2.64.040"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/declaration-of-mutual-commitment",
+      "@type": "Fee",
+      "name": "Declaration of mutual commitment",
+      "category": "Records and Elections",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 36,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 10.3.050"
+      ]
+    },
+    {
+      "@id": "https://www.slc.gov/id/fee/ending-a-declaration-of-mutual-commitment",
+      "@type": "Fee",
+      "name": "Ending a declaration of mutual commitment",
+      "category": "Records and Elections",
+      "isPartOf": [
+        {
+          "@id": "https://www.slc.gov/id/fee-schedule/consolidated",
+          "name": "Consolidated Fee Schedule"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://www.slc.gov/id/organization/salt-lake-city",
+        "name": "Salt Lake City"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      ],
+      "citation": [
+        "Salt Lake City Code 10.03.030"
+      ]
+    }
+  ]
+}
