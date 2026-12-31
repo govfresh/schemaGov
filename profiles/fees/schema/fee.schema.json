@@ -77,7 +77,7 @@
       "items": {
         "type": "string"
       },
-      "description": "The law as printed in the schedule, e.g. 'GC 27361', when there is no `Legislation` record to point at."
+      "description": "The law as printed in the schedule, e.g. 'Government Code 27361', when there is no `Legislation` record to point at."
     },
     "waiverAvailable": {
       "type": "boolean",
