@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.govfresh.com/v1/fees/fee.schema.json",
+  "title": "Fee",
+  "description": "One charge a government makes, such as a building permit fee or a certified copy fee. A fee is persistent: its `@id` stays the same when its price changes. schema.org has no fee entity, so `gs:Fee` is minted. The amount one applicant actually paid is not a `Fee`; it is `fee` on their permit.",
+  "standards": [
+    "open-referral-hsds",
+    "cpsv-ap"
+  ],
+  "type": "object",
+  "properties": {
+    "@context": {},
+    "@id": {
+      "type": "string",
+      "format": "iri",
+      "description": "This fee's own stable identifier. It does not change when the price does."
+    },
+    "@type": {
+      "const": "Fee",
+      "description": "Always `Fee`."
+    },
+    "name": {
+      "type": "string",
+      "description": "The fee's name. It must make sense alone: 'Impound fee, second offense', not '2nd offense'."
+    },
+    "description": {
+      "type": "string",
+      "description": "What the fee is for, who pays it, and the terms of any waiver, refund or discount."
+    },
+    "url": {
+      "type": "string",
+      "format": "iri",
+      "description": "A page about this fee."
+    },
+    "identifier": {
+      "type": "array",
+      "description": "Scheme-qualified identifiers, such as the fee code in the government's billing system.",
+      "items": {
+        "$ref": "../_core/identifier.schema.json"
+      }
+    },
+    "administeredBy": {
+      "$ref": "../_core/reference.schema.json",
+      "description": "The `GovernmentOrganization` that charges the fee."
+    },
+    "category": {
+      "type": "string",
+      "description": "The publisher's own section heading, as text, e.g. 'Building and safety'. Mapped to schema:category."
+    },
+    "priceSpecification": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "price.schema.json"
+      },
+      "description": "The fee's prices. They are alternatives, never added together: another tier, another kind of customer, or another date."
+    },
+    "isPartOf": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "../_core/reference.schema.json"
+      },
+      "description": "The `FeeSchedule` records that list this fee."
+    },
+    "relatedLegislation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "../_core/reference.schema.json"
+      },
+      "description": "The law that sets this fee, where it is published as a `Legislation` record."
+    },
+    "citation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "The law as printed in the schedule, e.g. 'GC 27361', when there is no `Legislation` record to point at."
+    },
+    "waiverAvailable": {
+      "type": "boolean",
+      "description": "Whether a waiver or reduction exists. Say how to get it in `description`."
+    },
+    "dateModified": {
+      "type": "string",
+      "anyOf": [
+        {
+          "format": "date"
+        },
+        {
+          "format": "date-time"
+        }
+      ],
+      "description": "When this record was last updated."
+    },
+    "sourceDataset": {
+      "type": "string",
+      "format": "iri",
+      "description": "The `Dataset` this record was published as part of."
+    }
+  },
+  "required": [
+    "@id",
+    "@type",
+    "name",
+    "administeredBy",
+    "priceSpecification"
+  ],
+  "additionalProperties": true
+}

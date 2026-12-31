@@ -1199,6 +1199,41 @@
     "openingHoursSpecification": {
       "@id": "schema:openingHoursSpecification",
       "@container": "@set"
+    },
+    "Fee": {
+      "@id": "gs:Fee",
+      "@context": {
+        "category": "schema:category"
+      }
+    },
+    "FeeSchedule": "gs:FeeSchedule",
+    "UnitPriceSpecification": "schema:UnitPriceSpecification",
+    "CompoundPriceSpecification": "schema:CompoundPriceSpecification",
+    "priceSpecification": {
+      "@id": "schema:priceSpecification",
+      "@container": "@set"
+    },
+    "priceComponent": {
+      "@id": "schema:priceComponent",
+      "@container": "@set"
+    },
+    "percentage": "gs:percentage",
+    "percentageOf": {
+      "@id": "gs:percentageOf",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "chargeBasis": {
+      "@id": "gs:chargeBasis",
+      "@type": "@vocab",
+      "@context": {
+        "@vocab": "https://schema.govfresh.com/v1/chargebasis/"
+      }
+    },
+    "scheduledFee": {
+      "@id": "gs:scheduledFee",
+      "@type": "@id",
+      "@container": "@set"
     }
   }
 }

@@ -400,7 +400,12 @@ gs:PermitShape a sh:NodeShape ;
     sh:property [
         sh:path gs:relatedLegislation ;
         sh:class schema:Legislation ;
-        sh:message "relatedLegislation must point at Legislation - the provision the permit is granted under." ] .
+        sh:message "relatedLegislation must point at Legislation - the provision the permit is granted under." ] ;
+
+    sh:property [
+        sh:path gs:scheduledFee ;
+        sh:class gs:Fee ;
+        sh:message "scheduledFee must point at a Fee." ] .
 
 #############################  Elections  #############################
 
@@ -478,7 +483,11 @@ gs:GovernmentServiceShape a sh:NodeShape ;
     sh:property [
         sh:path gs:relatedLegislation ;
         sh:class schema:Legislation ;
-        sh:message "relatedLegislation must point at the provision the service is delivered under." ] .
+        sh:message "relatedLegislation must point at the provision the service is delivered under." ] ;
+    sh:property [
+        sh:path ( gs:cost gs:scheduledFee ) ;
+        sh:class gs:Fee ;
+        sh:message "scheduledFee must point at a Fee." ] .
 
 gs:ServiceAtLocationShape a sh:NodeShape ;
     sh:targetClass gs:ServiceAtLocation ;
@@ -658,3 +667,43 @@ gs:StatisticalAreaShape a sh:NodeShape ;
         sh:path gs:jurisdictionOf ;
         sh:maxCount 0 ;
         sh:message "A statistical area has no governing authority; if it has one, it is a Jurisdiction." ] .
+
+#############################  Fees  #############################
+
+gs:FeeShape a sh:NodeShape ;
+    sh:targetClass gs:Fee ;
+
+    sh:property [
+        sh:path gs:administeredBy ;
+        sh:minCount 1 ;
+        sh:class schema:GovernmentOrganization ;
+        sh:message "A fee's administeredBy must be a government organization." ] ;
+
+    sh:property [
+        sh:path schema:isPartOf ;
+        sh:class gs:FeeSchedule ;
+        sh:message "A fee's isPartOf must point at a FeeSchedule." ] ;
+
+    sh:property [
+        sh:path gs:relatedLegislation ;
+        sh:class schema:Legislation ;
+        sh:message "relatedLegislation must point at the law that sets, adopts or amends the fee. Use citation for a law that is only text." ] ;
+
+    sh:property [
+        sh:path ( schema:priceSpecification [ sh:zeroOrOnePath schema:priceComponent ] gs:percentageOf ) ;
+        sh:class gs:Fee ;
+        sh:message "percentageOf must point at a Fee. Use unitText when the percentage is taken from something else." ] .
+
+gs:FeeScheduleShape a sh:NodeShape ;
+    sh:targetClass gs:FeeSchedule ;
+
+    sh:property [
+        sh:path gs:administeredBy ;
+        sh:minCount 1 ;
+        sh:class schema:GovernmentOrganization ;
+        sh:message "A fee schedule's administeredBy must be a government organization." ] ;
+
+    sh:property [
+        sh:path gs:relatedLegislation ;
+        sh:class schema:Legislation ;
+        sh:message "relatedLegislation must point at the law that sets, adopts or amends the fee. Use citation for a law that is only text." ] .

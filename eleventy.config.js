@@ -85,6 +85,8 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ './profiles/policy/schema/': '/v1/policy/' })
   eleventyConfig.addPassthroughCopy({ './profiles/statistics/schema/': '/v1/statistics/' })
   eleventyConfig.addPassthroughCopy({ './profiles/statistics/codelists/': '/v1/codelists/' })
+  eleventyConfig.addPassthroughCopy({ './profiles/fees/schema/': '/v1/fees/' })
+  eleventyConfig.addPassthroughCopy({ './profiles/fees/codelists/': '/v1/codelists/' })
   eleventyConfig.addPassthroughCopy({ './examples/': '/examples/' })
 
   eleventyConfig.addWatchTarget('./profiles/')

@@ -168,7 +168,7 @@
     },
     "cost": {
       "type": "object",
-      "description": "What it costs. A free service must say so explicitly rather than omitting the field, because absence reads as unknown.",
+      "description": "What it costs. A free service must say so explicitly rather than omitting the field, because absence reads as unknown. Either give a simple `amount` here, or point at the fees profile with `scheduledFee`, not both.",
       "properties": {
         "@type": {
           "const": "ServiceCost"
@@ -185,6 +185,14 @@
         "waiverAvailable": {
           "type": "boolean",
           "description": "Whether a fee waiver or reduction exists. Publishing the fee without the waiver deters exactly the people the waiver is for."
+        },
+        "scheduledFee": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "../_core/reference.schema.json"
+          },
+          "description": "The `Fee` records that say what this service costs. Use it instead of `amount`, so each price is published once."
         }
       },
       "additionalProperties": false

@@ -151,6 +151,14 @@ export const STANDARDS = [
     description: 'The Human Services Data Specification. It is an open standard for listing health and social services, so service directories can share them.',
   },
   {
+    slug: 'cpsv-ap',
+    name: 'CPSV-AP',
+    aliases: ['Core Public Service Vocabulary Application Profile'],
+    org: 'European Commission (SEMIC)',
+    url: 'https://semiceu.github.io/CPSV-AP/releases/3.2.0/',
+    description: 'The European Union\'s shared way to describe public services, including what they cost and who sets the price.',
+  },
+  {
     slug: 'oc4ids',
     name: 'Open Contracting for Infrastructure Data Standard',
     aliases: ['OC4IDS'],

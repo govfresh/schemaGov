@@ -55,6 +55,12 @@ dates but no applicant and no street address. That is a legitimate, conformant r
 This is the same reasoning as the reporter-privacy rule in `requests`, applied to a case where
 the data is more often genuinely public.
 
+## Charged and published fees
+
+`fee` is the amount charged for this permit. The published price is a `Fee` in the
+[`fees` profile](../fees/README.md). `scheduledFee` points at it. The two can differ, because of tiers,
+waivers or an older price, so the validator does not compare them.
+
 ## Joins
 
 `relatedLegislation` points at the provision a permit is granted under — a zoning chapter, a

@@ -32,6 +32,7 @@ FIXTURES = [
     "examples/example-gov/meetings.jsonld",
     "examples/example-gov/budget.jsonld",
     "examples/example-gov/projects.jsonld",
+    "examples/example-gov/fees.jsonld",
     "examples/pilot-uk-contracts/procurement.jsonld",
     "examples/pilot-ie-datasets/catalog.jsonld",
 ]

@@ -180,6 +180,23 @@
         "Budget",
         "Appropriation"
       ]
+    },
+    {
+      "@id": "https://example.gov/id/legislation/resolution/2025-31",
+      "@type": "Legislation",
+      "name": "Resolution No. 2025-31",
+      "description": "A resolution adopting the 2025-26 fee schedule.",
+      "legislationType": "resolution",
+      "legislationIdentifier": "2025-31",
+      "legislationJurisdiction": {
+        "@id": "https://example.gov/id/jurisdiction/example-city"
+      },
+      "legislationPassedBy": {
+        "@id": "https://example.gov/id/organization/city-council",
+        "name": "Example City Council"
+      },
+      "legislationDate": "2025-06-15",
+      "legislationLegalForce": "InForce"
     }
   ]
 }

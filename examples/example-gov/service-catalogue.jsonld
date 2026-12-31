@@ -56,13 +56,13 @@
       "cost": {
         "@type": "ServiceCost",
         "free": false,
-        "amount": {
-          "@type": "MonetaryAmount",
-          "value": 25,
-          "currency": "USD"
-        },
         "description": "$25 for the first copy, $8 for each additional copy ordered at the same time.",
-        "waiverAvailable": true
+        "waiverAvailable": true,
+        "scheduledFee": [
+          {
+            "@id": "https://example.gov/id/fee/birth-certificate"
+          }
+        ]
       },
       "processingTime": "P10D",
       "availableLanguage": [
@@ -154,13 +154,13 @@
       "cost": {
         "@type": "ServiceCost",
         "free": false,
-        "amount": {
-          "@type": "MonetaryAmount",
-          "value": 310,
-          "currency": "USD"
-        },
         "description": "Annual licence fee, prorated for registrations after 1 July.",
-        "waiverAvailable": false
+        "waiverAvailable": false,
+        "scheduledFee": [
+          {
+            "@id": "https://example.gov/id/fee/business-licence"
+          }
+        ]
       },
       "processingTime": "P5D",
       "availableLanguage": [
@@ -208,6 +208,56 @@
       ],
       "interpretationAvailable": true,
       "dateModified": "2026-04-30"
+    },
+    {
+      "@id": "https://example.gov/id/service/building-permit",
+      "@type": "GovernmentService",
+      "name": "Apply for a building permit",
+      "description": "Get permission to build, change or repair a structure in Example City.",
+      "serviceCode": "BLD-001",
+      "serviceType": "Building",
+      "serviceStatus": "active",
+      "lifeEvent": [
+        "housing"
+      ],
+      "provider": {
+        "@id": "https://example.gov/id/organization/community-development"
+      },
+      "areaServed": {
+        "@id": "https://example.gov/id/jurisdiction/example-city"
+      },
+      "applicationProcess": "Apply online with your plans. Pay the plan check fee when you apply, and the permit fee when the permit is approved.",
+      "requiredDocument": [
+        {
+          "@type": "RequiredDocument",
+          "name": "Building plans"
+        }
+      ],
+      "cost": {
+        "@type": "ServiceCost",
+        "free": false,
+        "scheduledFee": [
+          {
+            "@id": "https://example.gov/id/fee/building-permit",
+            "name": "Building permit fee"
+          },
+          {
+            "@id": "https://example.gov/id/fee/plan-check",
+            "name": "Building plan check fee"
+          },
+          {
+            "@id": "https://example.gov/id/fee/seismic",
+            "name": "State seismic mapping fee"
+          }
+        ],
+        "description": "Fees depend on the value of the work.",
+        "waiverAvailable": false
+      },
+      "availableLanguage": [
+        "en-US",
+        "es-US"
+      ],
+      "dateModified": "2025-07-01"
     }
   ]
 }

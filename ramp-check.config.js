@@ -20,6 +20,7 @@ export default {
     "/v1/AccessRights/",
     "/profiles/",
     "/profiles/alerts/",
+    "/profiles/fees/",
     "/standards/",
     "/standards/akoma-ntoso/",
     "/search/",

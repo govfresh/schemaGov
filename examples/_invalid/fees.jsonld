@@ -1,0 +1,664 @@
+{
+  "@context": "https://schema.govfresh.com/v1/context.jsonld",
+  "@graph": [
+    {
+      "@id": "https://invalid.example/id/fee-schedule/ok",
+      "@type": "FeeSchedule",
+      "name": "ok",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "validFrom": "2026-07-01",
+      "validThrough": "2027-06-30"
+    },
+    {
+      "@id": "https://invalid.example/id/fee-schedule/backwards",
+      "@type": "FeeSchedule",
+      "name": "backwards",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "validFrom": "2027-07-01",
+      "validThrough": "2026-06-30"
+    },
+    {
+      "@id": "https://invalid.example/id/fee-schedule/by-place",
+      "@type": "FeeSchedule",
+      "name": "by-place",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/jurisdiction/place"
+      }
+    },
+    {
+      "@id": "https://invalid.example/id/fee-schedule/legislation-is-org",
+      "@type": "FeeSchedule",
+      "name": "x",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "relatedLegislation": [
+        {
+          "@id": "https://invalid.example/id/organization/unit-ok"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/ok",
+      "@type": "Fee",
+      "name": "ok",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 10,
+          "priceCurrency": "USD"
+        }
+      ],
+      "isPartOf": [
+        {
+          "@id": "https://invalid.example/id/fee-schedule/ok"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/ok-parts",
+      "@type": "Fee",
+      "name": "ok-parts",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "maxPrice": 900,
+          "priceCurrency": "USD",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 100,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 5,
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1000,
+                "unitText": "USD"
+              },
+              "billingIncrement": 1000,
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 2000,
+                "priceCurrency": "USD"
+              },
+              "priceCurrency": "USD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/ok-percentage",
+      "@type": "Fee",
+      "name": "ok-percentage",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "percentage": 300,
+          "percentageOf": [
+            {
+              "@id": "https://invalid.example/id/fee/ok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/ok-actual-cost",
+      "@type": "Fee",
+      "name": "ok-actual-cost",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "chargeBasis": "actualCost",
+          "description": "What it costs."
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/no-price",
+      "@type": "Fee",
+      "name": "no-price",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "unitText": "hour"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/empty-prices",
+      "@type": "Fee",
+      "name": "empty-prices",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": []
+    },
+    {
+      "@id": "https://invalid.example/id/fee/no-organization",
+      "@type": "Fee",
+      "name": "no-organization",
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 10,
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/no-currency",
+      "@type": "Fee",
+      "name": "no-currency",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 10
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/negative",
+      "@type": "Fee",
+      "name": "negative",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": -10,
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/bad-basis",
+      "@type": "Fee",
+      "name": "bad-basis",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 10,
+          "chargeBasis": "random-basis",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/actual-cost-unexplained",
+      "@type": "Fee",
+      "name": "actual-cost-unexplained",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 10,
+          "chargeBasis": "actualCost",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/percentage-of-nothing",
+      "@type": "Fee",
+      "name": "percentage-of-nothing",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "percentage": 10
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/percentage-missing",
+      "@type": "Fee",
+      "name": "percentage-missing",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 1,
+          "percentageOf": [
+            {
+              "@id": "https://invalid.example/id/fee/ok"
+            }
+          ],
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/compound-one-part",
+      "@type": "Fee",
+      "name": "compound-one-part",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 1,
+              "priceCurrency": "USD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/compound-with-price",
+      "@type": "Fee",
+      "name": "compound-with-price",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 1,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 2,
+              "priceCurrency": "USD"
+            }
+          ],
+          "price": 3,
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/parts-on-simple",
+      "@type": "Fee",
+      "name": "parts-on-simple",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 1,
+          "priceCurrency": "USD",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 1,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 2,
+              "priceCurrency": "USD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/backwards",
+      "@type": "Fee",
+      "name": "backwards",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 1,
+          "validFrom": "2027-01-01",
+          "validThrough": "2026-01-01",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/price-range",
+      "@type": "Fee",
+      "name": "price-range",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "minPrice": 10,
+          "maxPrice": 5.5,
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/tier-range",
+      "@type": "Fee",
+      "name": "tier-range",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 1,
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 500,
+            "maxPrice": 100,
+            "priceCurrency": "USD"
+          },
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/part-range",
+      "@type": "Fee",
+      "name": "part-range",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 1,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 2,
+              "eligibleQuantity": {
+                "@type": "QuantitativeValue",
+                "minValue": 9,
+                "maxValue": 3,
+                "unitText": "tree"
+              },
+              "priceCurrency": "USD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/by-place",
+      "@type": "Fee",
+      "name": "by-place",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/jurisdiction/place"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 10,
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/in-org",
+      "@type": "Fee",
+      "name": "in-org",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 10,
+          "priceCurrency": "USD"
+        }
+      ],
+      "isPartOf": [
+        {
+          "@id": "https://invalid.example/id/organization/unit-ok"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/legislation-is-org",
+      "@type": "Fee",
+      "name": "legislation-is-org",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 10,
+          "priceCurrency": "USD"
+        }
+      ],
+      "relatedLegislation": [
+        {
+          "@id": "https://invalid.example/id/organization/unit-ok"
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/percentage-of-org",
+      "@type": "Fee",
+      "name": "percentage-of-org",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "percentage": 10,
+          "percentageOf": [
+            {
+              "@id": "https://invalid.example/id/organization/unit-ok"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/part-percentage-of-org",
+      "@type": "Fee",
+      "name": "part-percentage-of-org",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 1,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "percentage": 10,
+              "percentageOf": [
+                {
+                  "@id": "https://invalid.example/id/organization/unit-ok"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/cycle-a",
+      "@type": "Fee",
+      "name": "cycle-a",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "percentage": 10,
+          "percentageOf": [
+            {
+              "@id": "https://invalid.example/id/fee/cycle-b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/fee/cycle-b",
+      "@type": "Fee",
+      "name": "cycle-b",
+      "administeredBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "price": 1,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "percentage": 10,
+              "percentageOf": [
+                {
+                  "@id": "https://invalid.example/id/fee/cycle-a"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://invalid.example/id/service/fee-ok",
+      "@type": "GovernmentService",
+      "name": "fee-ok",
+      "provider": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "cost": {
+        "@type": "ServiceCost",
+        "free": false,
+        "scheduledFee": [
+          {
+            "@id": "https://invalid.example/id/fee/ok"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://invalid.example/id/service/fee-and-amount",
+      "@type": "GovernmentService",
+      "name": "fee-and-amount",
+      "provider": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "cost": {
+        "@type": "ServiceCost",
+        "amount": {
+          "@type": "MonetaryAmount",
+          "value": 1,
+          "currency": "USD"
+        },
+        "scheduledFee": [
+          {
+            "@id": "https://invalid.example/id/fee/ok"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://invalid.example/id/service/fee-and-free",
+      "@type": "GovernmentService",
+      "name": "fee-and-free",
+      "provider": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "cost": {
+        "@type": "ServiceCost",
+        "free": true,
+        "scheduledFee": [
+          {
+            "@id": "https://invalid.example/id/fee/ok"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://invalid.example/id/service/fee-is-org",
+      "@type": "GovernmentService",
+      "name": "fee-is-org",
+      "provider": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "cost": {
+        "@type": "ServiceCost",
+        "scheduledFee": [
+          {
+            "@id": "https://invalid.example/id/organization/unit-ok"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "https://invalid.example/id/permit/fee-is-org",
+      "@type": "GovernmentPermit",
+      "permitNumber": "1",
+      "permitType": "building",
+      "permitStatus": "applied",
+      "issuedBy": {
+        "@id": "https://invalid.example/id/organization/unit-ok"
+      },
+      "scheduledFee": [
+        {
+          "@id": "https://invalid.example/id/organization/unit-ok"
+        }
+      ]
+    }
+  ]
+}

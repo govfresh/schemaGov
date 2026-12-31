@@ -25,6 +25,7 @@ const IMPLEMENTED = [
   { dir: 'projects', slug: 'projects', name: 'Projects and initiatives', source: 'schema.org, OC4IDS, OCDS, GOV.UK Service Manual', description: 'How government projects are described, from where they stand in their lifecycle to their milestones and what they deliver.' },
   { dir: 'policy', slug: 'policy', name: 'Policies and regulations', source: 'schema.org, ELI', description: 'How a government\'s own policies, regulations and procedures are described, down to each numbered provision, so their text and structure can be found and cited.' },
   { dir: 'statistics', slug: 'statistics', name: 'Statistics', source: 'schema.org, SDMX, DCAT', description: 'How statistics about people, places and communities are published, so a figure keeps its definition, area, period, uncertainty and source.' },
+  { dir: 'fees', slug: 'fees', name: 'Fees and fee schedules', source: 'schema.org, Open Referral / HSDS, CPSV-AP', description: 'How the fees a government charges are described, so people can see what something costs, what law sets the price and when it applies.' },
 ]
 const PLANNED = []
 

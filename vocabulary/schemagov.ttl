@@ -965,7 +965,7 @@ gs:declaredValue a rdf:Property ;
 
 gs:fee a rdf:Property ;
     rdfs:label "fee" ;
-    rdfs:comment "Fee charged for a permit." ;
+    rdfs:comment "The amount charged for one permit. The published price is a gs:Fee, which the permit can point at with gs:scheduledFee." ;
     schema:domainIncludes schema:GovernmentPermit ;
     schema:rangeIncludes schema:MonetaryAmount .
 
@@ -977,8 +977,8 @@ gs:condition a rdf:Property ;
 
 gs:relatedLegislation a rdf:Property ;
     rdfs:label "related legislation" ;
-    rdfs:comment "The provision a permit is granted under. Joins the permits profile to the code profile." ;
-    schema:domainIncludes schema:GovernmentPermit ;
+    rdfs:comment "The law behind this. For a permit, the provision it is granted under. For a service, the provision it is delivered under. For a fee or fee schedule, the law that sets, adopts or amends it." ;
+    schema:domainIncludes schema:GovernmentPermit, schema:GovernmentService, gs:Fee, gs:FeeSchedule ;
     schema:rangeIncludes schema:Legislation .
 
 gs:PermitType a schema:DefinedTermSet ; schema:name "Permit type" .
@@ -1013,9 +1013,9 @@ gs:electionType a rdf:Property ; schema:domainIncludes gs:Election ; schema:rang
     rdfs:label "election type" .
 gs:electionStatus a rdf:Property ; schema:domainIncludes gs:Election ; schema:rangeIncludes schema:DefinedTerm ;
     rdfs:label "election status" .
-gs:administeredBy a rdf:Property ; schema:domainIncludes gs:Election, gs:Fund, gs:Program ; schema:rangeIncludes schema:GovernmentOrganization ;
+gs:administeredBy a rdf:Property ; schema:domainIncludes gs:Election, gs:Fund, gs:Program, gs:Fee, gs:FeeSchedule ; schema:rangeIncludes schema:GovernmentOrganization ;
     rdfs:label "administered by" ;
-    rdfs:comment "The organization that runs or manages this. For an election, the body running it, which is frequently not the body being elected. For a fund or a program, the body responsible for it." .
+    rdfs:comment "The organization that runs or manages this. For an election, the body running it, which is frequently not the body being elected. For a fund, program, fee or fee schedule, the body responsible for it." .
 gs:contest a rdf:Property ; schema:domainIncludes gs:Election ; schema:rangeIncludes gs:Contest ;
     rdfs:label "contest" .
 gs:contestType a rdf:Property ; schema:domainIncludes gs:Contest ; schema:rangeIncludes schema:DefinedTerm ;
@@ -1196,7 +1196,7 @@ gs:cost a rdf:Property ;
 gs:waiverAvailable a rdf:Property ;
     rdfs:label "waiver available" ;
     rdfs:comment "Whether a fee waiver or reduction exists. Publishing a fee without the waiver deters exactly the people the waiver is for." ;
-    schema:domainIncludes gs:ServiceCost ;
+    schema:domainIncludes gs:ServiceCost, gs:Fee ;
     schema:rangeIncludes schema:Boolean .
 
 gs:availableAtLocation a rdf:Property ;
@@ -1305,3 +1305,42 @@ gs:areaType a rdf:Property ;
 gs:StatisticalAreaType a schema:DefinedTermSet ;
     schema:name "Statistical area type" ;
     rdfs:comment "Extensible. A national agency's own name for a tier goes in an identifier or alternateName, not a new term." .
+
+
+#################  Fees  #################
+
+gs:Fee a rdfs:Class ;
+    rdfs:label "Fee" ;
+    rdfs:comment "One charge a government makes, such as a building permit fee. It keeps the same identity when its price changes. It is the published price, not the amount one person paid. schema.org has no equivalent." ;
+    rdfs:subClassOf schema:Intangible .
+
+gs:FeeSchedule a rdfs:Class ;
+    rdfs:label "Fee schedule" ;
+    rdfs:comment "A published list of a government's fees. It is either one adopted edition or one living document that is amended over time." ;
+    rdfs:subClassOf schema:CreativeWork .
+
+gs:scheduledFee a rdf:Property ;
+    rdfs:label "scheduled fee" ;
+    rdfs:comment "The published fee that applies. A service or permit points at the fee, so each price is published once." ;
+    schema:domainIncludes gs:ServiceCost, schema:GovernmentPermit ;
+    schema:rangeIncludes gs:Fee .
+
+gs:percentage a rdf:Property ;
+    rdfs:label "percentage" ;
+    rdfs:comment "A price given as a percentage, where 55 means 55%. Three times a fee is 300. schema.org has no percentage price." ;
+    schema:domainIncludes schema:UnitPriceSpecification ;
+    schema:rangeIncludes schema:Number .
+
+gs:percentageOf a rdf:Property ;
+    rdfs:label "percentage of" ;
+    rdfs:comment "The fees a percentage is taken from, added together. For example, a plan check fee is 55% of the building permit fee." ;
+    schema:domainIncludes schema:UnitPriceSpecification ;
+    schema:rangeIncludes gs:Fee .
+
+gs:chargeBasis a rdf:Property ;
+    rdfs:label "charge basis" ;
+    rdfs:comment "How the amount a person pays is decided: a fixed price, actual cost, a deposit, or an amount set by another body. Absent means fixed." ;
+    schema:domainIncludes schema:UnitPriceSpecification, schema:CompoundPriceSpecification ;
+    schema:rangeIncludes schema:DefinedTerm .
+
+gs:ChargeBasis a schema:DefinedTermSet ; schema:name "Charge basis" .

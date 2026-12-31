@@ -1,0 +1,569 @@
+{
+  "@context": "https://schema.govfresh.com/v1/context.jsonld",
+  "@graph": [
+    {
+      "@id": "https://example.gov/id/fee-schedule/2025-26",
+      "@type": "FeeSchedule",
+      "name": "Master Fee Schedule 2025-26",
+      "description": "Fees charged by Example City. Utility rates and taxes are published separately.",
+      "url": "https://example.gov/fees/2025-26",
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/city-government",
+        "name": "Example City Government"
+      },
+      "relatedLegislation": [
+        {
+          "@id": "https://example.gov/id/legislation/resolution/2025-31",
+          "name": "Resolution No. 2025-31"
+        }
+      ],
+      "validFrom": "2025-07-01",
+      "validThrough": "2026-06-30",
+      "dateModified": "2025-06-15"
+    },
+    {
+      "@id": "https://example.gov/id/fee/building-permit",
+      "@type": "Fee",
+      "name": "Building permit fee",
+      "description": "Based on the value of the work.",
+      "category": "Building and safety",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/community-development"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Projects up to $2,000",
+          "price": 210,
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "maxPrice": 2000,
+            "priceCurrency": "USD"
+          },
+          "validFrom": "2025-07-01",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Projects over $2,000, up to $25,000",
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 2000,
+            "maxPrice": 25000,
+            "priceCurrency": "USD"
+          },
+          "validFrom": "2025-07-01",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 210,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional $1,000 or fraction",
+              "price": 20,
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1000,
+                "unitText": "USD"
+              },
+              "billingIncrement": 1000,
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 2000,
+                "maxPrice": 25000,
+                "priceCurrency": "USD"
+              },
+              "priceCurrency": "USD"
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "name": "Projects over $25,000",
+          "eligibleTransactionVolume": {
+            "@type": "PriceSpecification",
+            "minPrice": 25000,
+            "priceCurrency": "USD"
+          },
+          "validFrom": "2025-07-01",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Base",
+              "price": 670,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional $1,000 or fraction",
+              "price": 9,
+              "referenceQuantity": {
+                "@type": "QuantitativeValue",
+                "value": 1000,
+                "unitText": "USD"
+              },
+              "billingIncrement": 1000,
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 25000,
+                "priceCurrency": "USD"
+              },
+              "priceCurrency": "USD"
+            }
+          ]
+        }
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "local:fee-code",
+          "value": "BLD-100"
+        }
+      ],
+      "citation": [
+        "ECMC 15.04.030"
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/plan-check",
+      "@type": "Fee",
+      "name": "Building plan check fee",
+      "category": "Building and safety",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/community-development"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "percentage": 55,
+          "percentageOf": [
+            {
+              "@id": "https://example.gov/id/fee/building-permit",
+              "name": "Building permit fee"
+            }
+          ],
+          "validFrom": "2025-07-01"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/expedited-plan-check",
+      "@type": "Fee",
+      "name": "Expedited plan check fee",
+      "category": "Building and safety",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/community-development"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Twice the standard fee",
+          "percentage": 200,
+          "percentageOf": [
+            {
+              "@id": "https://example.gov/id/fee/plan-check"
+            }
+          ],
+          "validFrom": "2025-07-01"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/after-hours-inspection",
+      "@type": "Fee",
+      "name": "Building inspection outside normal hours",
+      "category": "Building and safety",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/community-development"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 195,
+          "unitText": "hour",
+          "minPrice": 390,
+          "validFrom": "2025-07-01",
+          "description": "Two-hour minimum.",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/seismic",
+      "@type": "Fee",
+      "name": "State seismic mapping fee",
+      "category": "Building and safety",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/community-development"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "percentage": 0.013,
+          "unitText": "project valuation",
+          "minPrice": 0.5,
+          "chargeBasis": "setElsewhere",
+          "description": "Set by the state and collected by the city.",
+          "validFrom": "2025-07-01",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/public-improvement-review",
+      "@type": "Fee",
+      "name": "Public improvement review fee",
+      "category": "Engineering",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/public-works"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "maxPrice": 50000,
+          "validFrom": "2025-07-01",
+          "priceCurrency": "USD",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "On the first $100,000",
+              "percentage": 5,
+              "unitText": "cost of improvements",
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 0,
+                "maxPrice": 100000,
+                "priceCurrency": "USD"
+              }
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Above $100,000",
+              "percentage": 2,
+              "unitText": "cost of improvements",
+              "eligibleTransactionVolume": {
+                "@type": "PriceSpecification",
+                "minPrice": 100000,
+                "priceCurrency": "USD"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/development-plan",
+      "@type": "Fee",
+      "name": "Development plan review",
+      "category": "Planning",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/planning"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 5500,
+          "chargeBasis": "depositAgainstCost",
+          "description": "Staff time is charged against the deposit at the published hourly rate.",
+          "validFrom": "2025-07-01",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/environmental-impact-report",
+      "@type": "Fee",
+      "name": "Environmental impact report",
+      "category": "Planning",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/planning"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "chargeBasis": "actualCost",
+          "description": "The applicant pays what the consultant charges the city.",
+          "validFrom": "2025-07-01"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/food-facility-inspection",
+      "@type": "Fee",
+      "name": "Food facility inspection fee",
+      "category": "Environmental health",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/environmental-health"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Under 650 square feet",
+          "price": 560,
+          "unitText": "year",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "maxValue": 649,
+            "unitText": "square foot"
+          },
+          "validFrom": "2025-07-01",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "650 square feet or more",
+          "price": 810,
+          "unitText": "year",
+          "eligibleQuantity": {
+            "@type": "QuantitativeValue",
+            "minValue": 650,
+            "unitText": "square foot"
+          },
+          "validFrom": "2025-07-01",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/birth-certificate",
+      "@type": "Fee",
+      "name": "Certified copy of a birth certificate",
+      "description": "The fee is waived for people experiencing homelessness. Ask at the counter; no proof is needed.",
+      "category": "Vital records",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/city-government"
+      },
+      "priceSpecification": [
+        {
+          "@type": "CompoundPriceSpecification",
+          "validFrom": "2025-07-01",
+          "validThrough": "2026-06-30",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "First copy",
+              "price": 25,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional copy",
+              "price": 8,
+              "unitText": "copy",
+              "eligibleQuantity": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "unitText": "copy"
+              },
+              "priceCurrency": "USD"
+            }
+          ]
+        },
+        {
+          "@type": "CompoundPriceSpecification",
+          "validFrom": "2026-07-01",
+          "priceComponent": [
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "First copy",
+              "price": 26,
+              "priceCurrency": "USD"
+            },
+            {
+              "@type": "UnitPriceSpecification",
+              "name": "Each additional copy",
+              "price": 8,
+              "unitText": "copy",
+              "eligibleQuantity": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "unitText": "copy"
+              },
+              "priceCurrency": "USD"
+            }
+          ]
+        }
+      ],
+      "waiverAvailable": true
+    },
+    {
+      "@id": "https://example.gov/id/fee/business-licence",
+      "@type": "Fee",
+      "name": "Annual business licence fee",
+      "category": "Business",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/city-government"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 310,
+          "unitText": "year",
+          "validFrom": "2025-07-01",
+          "priceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/business-licence-late",
+      "@type": "Fee",
+      "name": "Late business licence renewal penalty",
+      "category": "Fines and penalties",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/city-government"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "percentage": 10,
+          "percentageOf": [
+            {
+              "@id": "https://example.gov/id/fee/business-licence"
+            }
+          ],
+          "validFrom": "2025-07-01"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/community-room",
+      "@type": "Fee",
+      "name": "Community room rental",
+      "category": "Community services",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/community-services"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Resident",
+          "price": 45,
+          "unitText": "hour",
+          "validFrom": "2025-07-01",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Non-resident",
+          "price": 70,
+          "unitText": "hour",
+          "validFrom": "2025-07-01",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "name": "Neighborhood association",
+          "price": 0,
+          "priceCurrency": "USD",
+          "validFrom": "2025-07-01"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.gov/id/fee/community-room-key",
+      "@type": "Fee",
+      "name": "Community room key deposit",
+      "category": "Community services",
+      "isPartOf": [
+        {
+          "@id": "https://example.gov/id/fee-schedule/2025-26",
+          "name": "Master Fee Schedule 2025-26"
+        }
+      ],
+      "administeredBy": {
+        "@id": "https://example.gov/id/organization/community-services"
+      },
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "price": 50,
+          "chargeBasis": "refundableDeposit",
+          "description": "Returned with the key.",
+          "validFrom": "2025-07-01",
+          "priceCurrency": "USD"
+        }
+      ]
+    }
+  ]
+}
