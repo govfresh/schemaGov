@@ -69,7 +69,8 @@
               "budget",
               "procurement",
               "catalog",
-              "alerts"
+              "alerts",
+              "fees"
             ]
           },
           "url": {

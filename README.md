@@ -29,6 +29,7 @@ model and defines a schema.org projection for discovery.
 | Services | `GovernmentService`, `PeopleAudience` | Open Referral / HSDS |
 | Projects | `gs:Project` (subclass of `Project`), `gs:Milestone`, `Article` | OC4IDS, OCDS, GOV.UK Service Manual |
 | Policy | `Legislation` (reused from `code`), `DefinedTerm` | ELI, schema.org |
+| Fees | `gs:Fee`, `gs:FeeSchedule`, `UnitPriceSpecification` | Open Referral / HSDS, CPSV-AP |
 
 ## Two rules that shape everything
 
@@ -47,7 +48,7 @@ context/v1/       the @context every document imports
 vocabulary/       gs: terms, each mapped onto a schema.org term
 profiles/_core/   Jurisdiction · Organization · Person · Role · Identifier
 profiles/…        org · code · meetings · requests · budget · procurement ·
-                   catalog · alerts · permits · elections · services · projects · policy · statistics
+                   catalog · alerts · permits · elections · services · projects · policy · statistics · fees
 examples/         a coherent, cross-linked fixture set, plus real-publisher pilots
 crosswalks/       mapping tables to the standards being profiled
 shapes/           SHACL, for semantic validation
@@ -108,7 +109,7 @@ adapt or fork the vocabulary with no attribution obligation and no licence revie
 ## Status
 
 Every profile listed above is specified, implemented, and validating, and each has been
-converted from at least one real government publisher — see [SPEC.md §5](SPEC.md#5-domain-profiles).
+converted from at least one real government publisher, except `fees`, whose pilot is next — see [SPEC.md §5](SPEC.md#5-domain-profiles).
 
 The `govfresh-ui` theme layer in `public/assets/gf-ui/` is vendored from
 [`govfresh/govfresh-ui`](https://github.com/govfresh/govfresh-ui). Don't edit it here; make changes in `govfresh-ui`

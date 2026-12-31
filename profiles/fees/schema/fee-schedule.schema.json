@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.govfresh.com/v1/fees/fee-schedule.schema.json",
+  "title": "FeeSchedule",
+  "description": "A published list of fees. It is either one adopted edition, such as 'Master Fee Schedule 2026-27', or one living document that is amended over time. Follow what the publisher does. It does not list its fees: each `Fee` names its schedule with `isPartOf`.",
+  "type": "object",
+  "properties": {
+    "@context": {},
+    "@id": {
+      "type": "string",
+      "format": "iri",
+      "description": "This schedule's own stable identifier."
+    },
+    "@type": {
+      "const": "FeeSchedule",
+      "description": "Always `FeeSchedule`."
+    },
+    "name": {
+      "type": "string",
+      "description": "The schedule's title."
+    },
+    "description": {
+      "type": "string",
+      "description": "What the schedule covers, and what it leaves out."
+    },
+    "url": {
+      "type": "string",
+      "format": "iri",
+      "description": "Where the schedule can be read."
+    },
+    "identifier": {
+      "type": "array",
+      "description": "Scheme-qualified identifiers, such as the fee code in the government's billing system.",
+      "items": {
+        "$ref": "../_core/identifier.schema.json"
+      }
+    },
+    "administeredBy": {
+      "$ref": "../_core/reference.schema.json",
+      "description": "The `GovernmentOrganization` that publishes the schedule."
+    },
+    "relatedLegislation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "../_core/reference.schema.json"
+      },
+      "description": "The resolutions or ordinances that adopted or amended it."
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date",
+      "description": "The day an edition takes effect, which can be months after it was adopted."
+    },
+    "validThrough": {
+      "type": "string",
+      "format": "date",
+      "description": "The last day an edition applies."
+    },
+    "dateModified": {
+      "type": "string",
+      "anyOf": [
+        {
+          "format": "date"
+        },
+        {
+          "format": "date-time"
+        }
+      ],
+      "description": "When this record was last updated."
+    },
+    "sourceDataset": {
+      "type": "string",
+      "format": "iri",
+      "description": "The `Dataset` this record was published as part of."
+    }
+  },
+  "required": [
+    "@id",
+    "@type",
+    "name",
+    "administeredBy"
+  ],
+  "additionalProperties": true
+}

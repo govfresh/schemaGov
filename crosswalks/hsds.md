@@ -20,7 +20,11 @@ should keep producing it.
 | `ServiceAtLocation` | `ServiceAtLocation` |
 | `Schedule` | `openingHoursSpecification` on the ServiceAtLocation |
 | `RequiredDocument` | `requiredDocument[]` |
-| `Cost Option` | `cost` |
+| `Cost Option` | `Fee`, linked from `cost.scheduledFee`. A simple service can use `cost.amount`. |
+| `Cost Option.option` | `name` on a price |
+| `Cost Option.amount`, `currency` | `price`, `priceCurrency` |
+| `Cost Option.amount_description` | `unitText`, or `description` |
+| `Cost Option.valid_from` / `valid_to` | `validFrom` / `validThrough` |
 | `Language` | `availableLanguage` |
 | `Accessibility` | `accessibilityNote` |
 | `Phone`, `Contact` | `availableChannel` → `ServiceChannel` |

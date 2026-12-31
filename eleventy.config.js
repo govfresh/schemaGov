@@ -6,6 +6,7 @@ import pluginNavigation from '@11ty/eleventy-navigation'
 import Prism from 'prismjs'
 import 'prismjs/components/prism-json.js'
 import { linkifyTerms } from './_lib/standards.js'
+import { spellOut } from './_lib/spell-out.js'
 
 // The JSON-LD context is the one place that already says, authoritatively,
 // whether a term is a real schema.org type/property (mapped to schema:) or
@@ -85,11 +86,21 @@ export default async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ './profiles/policy/schema/': '/v1/policy/' })
   eleventyConfig.addPassthroughCopy({ './profiles/statistics/schema/': '/v1/statistics/' })
   eleventyConfig.addPassthroughCopy({ './profiles/statistics/codelists/': '/v1/codelists/' })
+  eleventyConfig.addPassthroughCopy({ './profiles/fees/schema/': '/v1/fees/' })
+  eleventyConfig.addPassthroughCopy({ './profiles/fees/codelists/': '/v1/codelists/' })
   eleventyConfig.addPassthroughCopy({ './examples/': '/examples/' })
 
   eleventyConfig.addWatchTarget('./profiles/')
   eleventyConfig.addWatchTarget('./context/')
   eleventyConfig.addWatchTarget('./SPEC.md')
+
+  // --- abbreviations -------------------------------------------------------
+  // Pages built from the schemas and vocabulary; the rest are checked at the source.
+  const abbreviations = JSON.parse(fs.readFileSync(new URL('./_data/abbreviations.json', import.meta.url), 'utf8'))
+  eleventyConfig.addTransform('spellOut', function (content) {
+    const generated = /^\/(profiles|v1|standards|vocabulary)\//.test(this.page.url || '')
+    return generated && (this.page.outputPath || '').endsWith('.html') ? spellOut(content, abbreviations) : content
+  })
 
   // --- filters -------------------------------------------------------------
   eleventyConfig.addFilter('jsonPretty', (v) => JSON.stringify(v, null, 2))

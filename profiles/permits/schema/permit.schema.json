@@ -155,7 +155,15 @@
     },
     "fee": {
       "$ref": "../budget/amount.schema.json",
-      "description": "Fee charged for the permit."
+      "description": "The amount charged for this permit. The published price it came from is a `Fee`; point at it with `scheduledFee`."
+    },
+    "scheduledFee": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "../_core/reference.schema.json"
+      },
+      "description": "The published `Fee` records this permit was charged under. The amount in `fee` can differ, because of tiers, waivers or an older price."
     },
     "condition": {
       "type": "array",

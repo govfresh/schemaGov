@@ -20,7 +20,7 @@ from datetime import datetime as _datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CORE = ROOT / "profiles" / "_core" / "schema"
-PROFILE_DIRS = [ROOT / "profiles" / d / "schema" for d in ("_core", "org", "code", "meetings", "requests", "budget", "procurement", "catalog", "alerts", "permits", "elections", "services", "projects", "policy", "statistics")]
+PROFILE_DIRS = [ROOT / "profiles" / d / "schema" for d in ("_core", "org", "code", "meetings", "requests", "budget", "procurement", "catalog", "alerts", "permits", "elections", "services", "projects", "policy", "statistics", "fees")]
 
 # Properties only a statistical area or jurisdiction has. A Place carrying one of these
 # without an areaType is a statistical area missing its areaType, not a facility.
@@ -78,6 +78,8 @@ SCHEMA_FOR = {
     "Observation": "observation.schema.json",
     "StatisticalVariable": "statistical-variable.schema.json",
     "Place": "place.schema.json",
+    "Fee": "fee.schema.json",
+    "FeeSchedule": "fee-schedule.schema.json",
 }
 
 
@@ -860,6 +862,67 @@ def main(argv):
             seen.add(cur)
             cur = _ref(org_nodes[cur].get("parentOrganization"))
 
+    # --- fees -------------------------------------------------------------------
+    # A range that runs backwards matches nothing, and a fee that is a percentage of itself
+    # has no amount. Neither is visible to the schema, which sees one value at a time.
+    def backwards(node, low, high):
+        a, b = node.get(low), node.get(high)
+        same = isinstance(a, str) and isinstance(b, str)
+        numbers = isinstance(a, (int, float)) and isinstance(b, (int, float))
+        return (same or numbers) and a > b
+
+    fee_nodes = {i: n for i, n in entities.items() if "Fee" in _ts(n)}
+    percentage_of = {}
+
+    def check_price(fid, price):
+        if not isinstance(price, dict):
+            return
+        for node, low, high in (
+            (price, "validFrom", "validThrough"),
+            (price, "minPrice", "maxPrice"),
+            (price.get("eligibleTransactionVolume") or {}, "minPrice", "maxPrice"),
+            (price.get("eligibleQuantity") or {}, "minValue", "maxValue"),
+        ):
+            if isinstance(node, dict) and backwards(node, low, high):
+                errors.append(
+                    f"fee has a range that runs backwards: {fid}\n"
+                    f"    {low} is {node[low]} and {high} is {node[high]}")
+        percentage_of.setdefault(fid, set()).update(
+            _ref(f) for f in price.get("percentageOf") or [])
+        for part in price.get("priceComponent") or []:
+            check_price(fid, part)
+
+    for fid, n in fee_nodes.items():
+        for price in n.get("priceSpecification") or []:
+            check_price(fid, price)
+
+    for fid in fee_nodes:
+        seen, todo = set(), list(percentage_of.get(fid, ()))
+        while todo:
+            cur = todo.pop()
+            if cur == fid:
+                errors.append(
+                    f"fee is a percentage of itself: {fid}\n"
+                    f"    follow percentageOf and it comes back to this fee, so no amount can "
+                    f"be worked out")
+                break
+            if cur not in seen:
+                seen.add(cur)
+                todo.extend(percentage_of.get(cur, ()))
+
+    for nid, n in entities.items():
+        if "FeeSchedule" in _ts(n) and backwards(n, "validFrom", "validThrough"):
+            errors.append(
+                f"fee schedule ends before it starts: {nid}\n"
+                f"    from {n['validFrom']} through {n['validThrough']}")
+        cost = n.get("cost")
+        if "GovernmentService" in _ts(n) and isinstance(cost, dict) and cost.get("scheduledFee"):
+            if "amount" in cost or cost.get("free") is True:
+                errors.append(
+                    f"service states its cost twice: {nid}\n"
+                    f"    cost has scheduledFee and also {'amount' if 'amount' in cost else 'free: true'}; "
+                    f"the two will drift apart")
+
     # --- legislation hierarchy -----------------------------------------------
     # isPartOf is the canonical direction; hasPart is the derived view and must agree with
     # it. A part may omit legislationJurisdiction and inherit it from its parent, so every
@@ -982,6 +1045,20 @@ def main(argv):
                             f"    has no serviceStatus. Standard requires it: a service listing "
                             f"that cannot say whether the service still exists is of limited use."
                         )
+                    if "Fee" in ot:
+                        # A living schedule rarely dates each price, so the schedule's own
+                        # date is enough.
+                        dated = any(
+                            (entities.get(_ref(s)) or {}).get(k)
+                            for s in o.get("isPartOf") or [] for k in ("validFrom", "dateModified"))
+                        if not dated and not all(
+                                p.get("validFrom") for p in o.get("priceSpecification") or []):
+                            errors.append(
+                                f"conformance: {nid} claims '{lvl}' but {oid}\n"
+                                f"    has a price with no validFrom and no dated FeeSchedule. "
+                                f"Standard requires one, so a reader can tell if the price is "
+                                f"current."
+                            )
                     if "ContractingProcess" in ot:
                         tn = o.get("tender") or {}
                         if tn and not tn.get("procurementMethod"):

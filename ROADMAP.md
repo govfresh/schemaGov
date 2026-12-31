@@ -1,6 +1,6 @@
 # Roadmap
 
-All fourteen domain profiles are implemented and validating. This records what comes next, and
+All fifteen domain profiles are implemented and validating. This records what comes next, and
 the open questions that need deciding before parts of it can be built.
 
 Nothing here is committed to a date. Order reflects dependency and leverage, not enthusiasm.
@@ -31,7 +31,7 @@ claim against the level it asserts, and rejects unknown levels.
      errors.
   3. **Untested parts are tested or marked provisional.** No real source has exercised the
      amendment relations in the `code` profile. Terms added on 2026-11-27 rest on one publisher.
-  4. **Weak mappings are reviewed:** those the crosswalks call a stretch, and `gs:fee`.
+  4. **Weak mappings are reviewed:** those the crosswalks call a stretch.
   5. **Stated rules are enforced.** Look for rules that a description states and nothing checks,
      since adding a check after release narrows what passes.
   6. **The promise is written down:** whether schemas, code lists and validator behaviour are
@@ -50,7 +50,8 @@ claim against the level it asserts, and rejects unknown levels.
 - **Readability backlog.** `python3 scripts/readability.py` lists 120 vocabulary descriptions above
   grade 9. It is not part of `npm run check`. Many are one-line definitions that score high because
   they use words like "legislature", so treat the list as a prompt, not a target.
-- **`gs:fee`** ("Fee charged for a permit") needs reconciling with any fees profile.
+- **A pilot for `fees`.** The profile is built and tested by hand on real fees, but no publisher's
+  schedule is committed. Salt Lake City is the candidate, once its reuse terms are checked.
 - **Tier two profiles** below, each after a real pilot.
 
 ### Waiting for a second need
@@ -155,7 +156,8 @@ canonical hierarchy link.
 - **Not done, on purpose:** no `gs:OrganizationRelationship` (existing terms cover most cases; the
   "appoints" gap is recorded), no second administrative-parent property, and no Marin pilot (no
   source data in the repo yet).
-- **Follow-up:** `gs:fee` ("Fee charged for a permit") needs reconciling with the fees profile.
+- **Follow-up, done:** `gs:fee` is the amount charged for one permit. The published price is a
+  `gs:Fee`, in the `fees` profile.
 
 ## Mission and service areas — DONE
 

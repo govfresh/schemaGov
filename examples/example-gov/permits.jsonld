@@ -57,6 +57,14 @@
         "value": 14320,
         "currency": "USD"
       },
+      "scheduledFee": [
+        {
+          "@id": "https://example.gov/id/fee/building-permit"
+        },
+        {
+          "@id": "https://example.gov/id/fee/plan-check"
+        }
+      ],
       "condition": [
         "Ground-floor retail frontage to be retained for the life of the permit.",
         "Construction hours limited to 07:00-18:00 Monday to Saturday."

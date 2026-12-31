@@ -6,6 +6,25 @@ the git history.
 
 ## 1.0.0-draft
 
+### 2026-12-31
+
+**Added**
+
+- The `fees` profile: `Fee`, `FeeSchedule`, and prices with tiers, rates, percentages, minimums,
+  caps and dates.
+- `scheduledFee` on permits and on a service's `cost`, to point at the published fee.
+- `percentage`, `percentageOf` and `chargeBasis`, with the `ChargeBasis` code list.
+- `fees` as a profile a publisher manifest can route to.
+
+**Clarified**
+
+- `fee` on a permit is the amount charged for that permit. Its meaning in the data is unchanged.
+
+**Changes how `v1` expands**
+
+- `Fee`, `FeeSchedule`, `scheduledFee`, `percentage`, `percentageOf` and `chargeBasis` are now
+  mapped to `gs:` terms. They used to expand to schema.org terms that do not exist.
+
 ### 2026-11-27
 
 **Stricter: data that passed before may now fail**

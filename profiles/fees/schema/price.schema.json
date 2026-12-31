@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.govfresh.com/v1/fees/price.schema.json",
+  "title": "Price",
+  "description": "One price of a `Fee`. A simple price is a schema:UnitPriceSpecification. A price made of parts, such as a base plus a rate, is a schema:CompoundPriceSpecification whose parts are added together. Both are real schema.org types. Only the percentage of another fee and the charge basis are minted, because schema.org has neither.",
+  "standards": [
+    "schema-org",
+    "open-referral-hsds"
+  ],
+  "type": "object",
+  "properties": {
+    "@type": {
+      "type": "string",
+      "enum": [
+        "UnitPriceSpecification",
+        "CompoundPriceSpecification"
+      ],
+      "description": "`UnitPriceSpecification` for one price, `CompoundPriceSpecification` for parts that are added together."
+    },
+    "name": {
+      "type": "string",
+      "description": "Which price this is, when a fee has more than one, e.g. 'Resident' or 'Projects over $25,000'."
+    },
+    "description": {
+      "type": "string",
+      "description": "Anything the other fields cannot say. Required when there is no price."
+    },
+    "price": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The amount. 0 means free."
+    },
+    "priceCurrency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217."
+    },
+    "unitText": {
+      "type": "string",
+      "description": "What one price buys, such as 'hour' or 'page'. With `percentage`, what the percentage is taken from when that is not a fee, such as 'project valuation'."
+    },
+    "referenceQuantity": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "const": "QuantitativeValue"
+        },
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unitText": {
+          "type": "string"
+        },
+        "unitCode": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type",
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "How much one `price` covers, when that is not one unit. $8.37 per $1,000 has a value of 1000."
+    },
+    "billingIncrement": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "The step an amount is rounded up to, in the same unit as `referenceQuantity`. This is what 'or fraction thereof' means."
+    },
+    "percentage": {
+      "type": "number",
+      "minimum": 0,
+      "description": "A percentage, where 55 means 55%. Three times a fee is 300."
+    },
+    "percentageOf": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "../_core/reference.schema.json"
+      },
+      "description": "The fees the percentage is taken from, added together."
+    },
+    "minPrice": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The least that is charged. A two-hour minimum at $195 an hour is 390."
+    },
+    "maxPrice": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The most that is charged."
+    },
+    "chargeBasis": {
+      "type": "string",
+      "description": "termCode from the ChargeBasis code list. Absent means `fixed`.",
+      "enum": [
+        "fixed",
+        "actualCost",
+        "depositAgainstCost",
+        "refundableDeposit",
+        "setElsewhere"
+      ]
+    },
+    "eligibleTransactionVolume": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "const": "PriceSpecification"
+        },
+        "minPrice": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The low end."
+        },
+        "maxPrice": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The high end. Leave it out when there is no upper limit."
+        },
+        "priceCurrency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217."
+        }
+      },
+      "required": [
+        "@type",
+        "priceCurrency"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "minPrice"
+          ]
+        },
+        {
+          "required": [
+            "maxPrice"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "description": "A range of money, such as project value. On a whole price it says when the price applies. On a part it says which part of the amount it covers."
+    },
+    "eligibleQuantity": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "const": "QuantitativeValue"
+        },
+        "minValue": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The low end."
+        },
+        "maxValue": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The high end. Leave it out when there is no upper limit."
+        },
+        "unitText": {
+          "type": "string",
+          "description": "What is counted, such as 'colony' or 'square foot'."
+        },
+        "unitCode": {
+          "type": "string",
+          "description": "A UN/CEFACT unit code, where one exists."
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "minValue"
+          ]
+        },
+        {
+          "required": [
+            "maxValue"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "description": "A range of count or size, such as square feet. On a whole price it says when the price applies. On a part it says which part of the amount it covers."
+    },
+    "priceComponent": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "price.schema.json",
+        "properties": {
+          "@type": {
+            "const": "UnitPriceSpecification"
+          }
+        }
+      },
+      "description": "The parts of a compound price. They are added together."
+    },
+    "validFrom": {
+      "type": "string",
+      "format": "date",
+      "description": "The first day this price applies."
+    },
+    "validThrough": {
+      "type": "string",
+      "format": "date",
+      "description": "The last day this price applies."
+    }
+  },
+  "required": [
+    "@type"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "@type"
+        ],
+        "properties": {
+          "@type": {
+            "const": "CompoundPriceSpecification"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "priceComponent"
+        ],
+        "properties": {
+          "price": false,
+          "percentage": false,
+          "percentageOf": false,
+          "unitText": false,
+          "referenceQuantity": false,
+          "billingIncrement": false
+        }
+      },
+      "else": {
+        "properties": {
+          "priceComponent": false
+        },
+        "anyOf": [
+          {
+            "required": [
+              "price"
+            ]
+          },
+          {
+            "required": [
+              "percentage"
+            ]
+          },
+          {
+            "required": [
+              "minPrice"
+            ]
+          },
+          {
+            "required": [
+              "maxPrice"
+            ]
+          },
+          {
+            "required": [
+              "description"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "price"
+            ]
+          },
+          {
+            "required": [
+              "minPrice"
+            ]
+          },
+          {
+            "required": [
+              "maxPrice"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "priceCurrency"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "percentage"
+        ]
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "percentageOf"
+            ]
+          },
+          {
+            "required": [
+              "unitText"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "percentageOf"
+        ]
+      },
+      "then": {
+        "required": [
+          "percentage"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "chargeBasis"
+        ],
+        "properties": {
+          "chargeBasis": {
+            "enum": [
+              "actualCost",
+              "setElsewhere"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "description"
+        ]
+      }
+    }
+  ]
+}

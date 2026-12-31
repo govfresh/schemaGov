@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.govfresh.com/v1/context.jsonld",
+  "@id": "https://schema.govfresh.com/v1/ChargeBasis",
+  "@type": "DefinedTermSet",
+  "name": "Charge basis",
+  "description": "How the amount a person pays is decided. A deposit is not a price: the final bill can be higher or lower, or the money can come back.",
+  "hasDefinedTerm": [
+    {
+      "@type": "DefinedTerm",
+      "@id": "gs:chargebasis/fixed",
+      "termCode": "fixed",
+      "name": "Fixed",
+      "description": "The published price is what is charged. This is the default."
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "gs:chargebasis/actualCost",
+      "termCode": "actualCost",
+      "name": "Actual cost",
+      "description": "The person pays what the work costs. There may be no price to publish."
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "gs:chargebasis/depositAgainstCost",
+      "termCode": "depositAgainstCost",
+      "name": "Deposit against cost",
+      "description": "The price is paid up front. Staff time and other costs are then charged against it."
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "gs:chargebasis/refundableDeposit",
+      "termCode": "refundableDeposit",
+      "name": "Refundable deposit",
+      "description": "The price is paid up front and returned if the terms are met, such as a key deposit."
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "gs:chargebasis/setElsewhere",
+      "termCode": "setElsewhere",
+      "name": "Set elsewhere",
+      "description": "Another body sets the amount, such as a state fee that a county collects."
+    }
+  ]
+}

@@ -40,6 +40,9 @@ anything. HSDS treats it as central and so does this profile.
 people the waiver is for. `free: true` is stated explicitly rather than by omission, because an
 absent cost reads as unknown rather than as nil.
 
+**`cost.scheduledFee`.** Points at the published fees in the [`fees` profile](../fees/README.md), for
+tiers, rates and price changes. Use it or `cost.amount`, not both.
+
 ## `serviceStatus` is optional at Core, required at Standard
 
 HSDS distinguishes `defunct` from `temporarilyClosed` because a resident needs to know whether

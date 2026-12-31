@@ -26,42 +26,43 @@ eleventyComputed:
 
   {% for m in group.members %}
   <section class="mb-5" id="{{ m.kind }}-{{ m.local }}">
-    <h2 class="h4 mb-1"><code>gs:{{ m.local }}</code> <span class="badge text-bg-secondary align-middle fs-6">{{ m.kindLabel }}</span></h2>
-    {% if m.comment %}<p class="mt-2">{{ m.commentHtml | linkifyTerms | inlineCode(profiles.built) | safe }}</p>{% endif %}
+    <h2 class="h4 mb-1"><code>gs:{{ m.local }}</code></h2>
+    <p class="mt-2 mb-2">{{ m.kindNote | safe }}</p>
+    {% if m.comment %}<p class="mt-2">{{ m.commentHtml | linkifyTerms | inlineCode(profiles.built) | safe }}</p>{% elif m.codelist %}<p class="mt-2">{{ m.codelist.description | linkifyTerms | inlineCode(profiles.built) | safe }}</p>{% endif %}
 
     <dl class="row small pt-2 mb-3">
       <dt class="col-sm-3">Identifier (IRI)</dt>
-      <dd class="col-sm-9 font-secondary text-break mb-2">{{ m.iri }}</dd>
+      <dd class="col-sm-9 mw-100 font-secondary text-break mb-2">{{ m.iri }}</dd>
       {% if m.label and m.label != m.local %}
       <dt class="col-sm-3">Label</dt>
-      <dd class="col-sm-9 mb-2">{{ m.label }}</dd>
+      <dd class="col-sm-9 mw-100 mb-2">{{ m.label }}</dd>
       {% endif %}
       {% if m.subClassOf.length %}
       <dt class="col-sm-3">Subclass of</dt>
-      <dd class="col-sm-9 mb-2">{% for r in m.subClassOf %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      <dd class="col-sm-9 mw-100 mb-2">{% for r in m.subClassOf %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       {% endif %}
       {% if m.subPropertyOf.length %}
       <dt class="col-sm-3">Subproperty of</dt>
-      <dd class="col-sm-9 mb-2">{% for r in m.subPropertyOf %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      <dd class="col-sm-9 mw-100 mb-2">{% for r in m.subPropertyOf %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       {% endif %}
       {% if m.inverseOf.length %}
       <dt class="col-sm-3">Inverse of</dt>
-      <dd class="col-sm-9 mb-2">{% for r in m.inverseOf %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      <dd class="col-sm-9 mw-100 mb-2">{% for r in m.inverseOf %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       {% endif %}
       {% if m.domainIncludes.length %}
       <dt class="col-sm-3">Used on</dt>
-      <dd class="col-sm-9 mb-2">{% for r in m.domainIncludes %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      <dd class="col-sm-9 mw-100 mb-2">{% for r in m.domainIncludes %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       {% endif %}
       {% if m.rangeIncludes.length %}
       <dt class="col-sm-3">Value</dt>
-      <dd class="col-sm-9 mb-2">{% for r in m.rangeIncludes %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+      <dd class="col-sm-9 mw-100 mb-2">{% for r in m.rangeIncludes %}<a class="gf-target" href="{{ r.href }}"><code>{{ r.text }}</code></a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
       {% endif %}
       {% if m.profile %}
       <dt class="col-sm-3">Profile</dt>
-      <dd class="col-sm-9 mb-2"><a class="gf-target" href="/profiles/{{ m.profile }}/">{{ m.profile }}</a></dd>
+      <dd class="col-sm-9 mw-100 mb-2"><a class="gf-target" href="/profiles/{{ m.profile }}/">{{ m.profile }}</a></dd>
       {% elif m.section %}
       <dt class="col-sm-3">Section</dt>
-      <dd class="col-sm-9 mb-2">{{ m.section }}</dd>
+      <dd class="col-sm-9 mw-100 mb-2">{{ m.section }}</dd>
       {% endif %}
     </dl>
 

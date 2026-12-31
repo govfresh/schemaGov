@@ -28,6 +28,13 @@ const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace
 const KIND_ORDER = { set: 0, class: 1, property: 2 }
 const KIND_LABEL = { set: 'Code list', class: 'Class', property: 'Property' }
 
+// Says what kind of term it is in words, so the reader does not have to know the label.
+const KIND_NOTE = {
+  set: 'This is a <a href="/glossary/#code-list">code list</a>: the values a field is allowed to use.',
+  class: 'This is a class: a type of record.',
+  property: 'This is a property: a field on a record.',
+}
+
 /** `https://schema.org/Place` -> a link target and a short display name. */
 function describeIri(iri) {
   if (iri.startsWith(NS)) {
@@ -143,6 +150,7 @@ export default async function () {
         local,
         kind,
         kindLabel: KIND_LABEL[kind],
+        kindNote: KIND_NOTE[kind],
         label: n.label || local,
         comment: n.comment || '',
         commentHtml: escapeHtml(n.comment || ''),
