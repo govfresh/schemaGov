@@ -15,10 +15,13 @@ the git history.
 - `scheduledFee` on permits and on a service's `cost`, to point at the published fee.
 - `percentage`, `percentageOf` and `chargeBasis`, with the `ChargeBasis` code list.
 - `fees` as a profile a publisher manifest can route to.
+- A `fees` pilot: part of Salt Lake City's fee schedule, in `examples/pilot-slc-fees`.
 
 **Clarified**
 
 - `fee` on a permit is the amount charged for that permit. Its meaning in the data is unchanged.
+- `minPrice` and `maxPrice` on a fee limit the rate when there is no `price` or `percentage`, as in
+  "up to $0.25 per kWh". Beside one, they limit the total.
 
 **Changes how `v1` expands**
 

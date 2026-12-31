@@ -84,12 +84,12 @@
     "minPrice": {
       "type": "number",
       "minimum": 0,
-      "description": "The least that is charged. A two-hour minimum at $195 an hour is 390."
+      "description": "The least that is charged. A two-hour minimum at $195 an hour is 390. With no `price` or `percentage` beside it, this limits the rate for one `unitText`. With one, it limits the total."
     },
     "maxPrice": {
       "type": "number",
       "minimum": 0,
-      "description": "The most that is charged."
+      "description": "The most that is charged. With no `price` or `percentage` beside it, this limits the rate for one `unitText`, as in 'up to $0.25 per kilowatt-hour'. With one, it limits the total."
     },
     "chargeBasis": {
       "type": "string",

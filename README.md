@@ -109,7 +109,7 @@ adapt or fork the vocabulary with no attribution obligation and no licence revie
 ## Status
 
 Every profile listed above is specified, implemented, and validating, and each has been
-converted from at least one real government publisher, except `fees`, whose pilot is next — see [SPEC.md §5](SPEC.md#5-domain-profiles).
+converted from at least one real government publisher — see [SPEC.md §5](SPEC.md#5-domain-profiles).
 
 The `govfresh-ui` theme layer in `public/assets/gf-ui/` is vendored from
 [`govfresh/govfresh-ui`](https://github.com/govfresh/govfresh-ui). Don't edit it here; make changes in `govfresh-ui`

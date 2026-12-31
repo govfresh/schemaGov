@@ -50,11 +50,14 @@ claim against the level it asserts, and rejects unknown levels.
 - **Readability backlog.** `python3 scripts/readability.py` lists 120 vocabulary descriptions above
   grade 9. It is not part of `npm run check`. Many are one-line definitions that score high because
   they use words like "legislature", so treat the list as a prompt, not a target.
-- **A pilot for `fees`.** The profile is built and tested by hand on real fees, but no publisher's
-  schedule is committed. Salt Lake City is the candidate, once its reuse terms are checked.
 - **Tier two profiles** below, each after a real pilot.
 
 ### Waiting for a second need
+
+Found in Salt Lake City's fee schedule, in `examples/pilot-slc-fees`:
+
+- **Seasonal prices.** A minimum that is higher in winter is only in the price's `name`.
+- **Surcharges.** Nothing links an after-hours charge to the fee it is added to.
 
 Found in the County of Marin data and left out on purpose.
 

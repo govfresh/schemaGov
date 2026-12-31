@@ -1,0 +1,16 @@
+{
+  "@context": "https://schema.govfresh.com/v1/context.jsonld",
+  "@graph": [
+    {
+      "@id": "https://www.slc.gov/id/ordinance/2026-55",
+      "@type": "Legislation",
+      "legislationIdentifier": "2026-55",
+      "name": "Ordinance 2026-55",
+      "legislationType": "ordinance",
+      "legislationJurisdiction": {
+        "@id": "https://www.slc.gov/id/jurisdiction/salt-lake-city",
+        "name": "Salt Lake City"
+      }
+    }
+  ]
+}

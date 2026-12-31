@@ -1,6 +1,6 @@
 # Fees profile plan
 
-**Status:** steps 1 and 2 done on 2026-12-31. Step 3 (pilot) not started.
+**Status:** all three steps done on 2026-12-31.
 **Replaces:** the "schemaGov organization updates" draft, whose work is already merged.
 
 ## Goal
@@ -163,6 +163,7 @@ two or more of them. Both are schema.org types.
 | Minimum charge or cap | `minPrice` or `maxPrice`, on a part or on the whole price |
 | Tier by value | `eligibleTransactionVolume` with a low and a high value |
 | Tier by count or size | `eligibleQuantity` |
+| "Up to $0.25 per kWh" | `maxPrice` and `unitText`, with no `price` |
 | Minimum hours | `minPrice`, as the hours times the rate |
 | Base plus a rate | `CompoundPriceSpecification` with two `priceComponent` entries |
 | Different rate on each part | `CompoundPriceSpecification`, each entry with its own range |
@@ -263,7 +264,10 @@ make a mismatch normal.
 
 1. **Paper test.** Done for six US schedules, England's planning fees, HSDS and CPSV-AP.
 2. **Profile.** Done. Schemas, terms, context, shapes, validator rules, examples and docs, in one branch.
-3. **Pilot.** Publish part of Salt Lake City's schedule as `examples/pilot-slc-fees`, with a README
+3. **Pilot.** Done, with 76 fees and 182 prices. The reuse terms could not be read, because the
+   city's main site refuses automated requests too, so only facts are committed. The model held, with
+   one rule added for "up to" rates. See `examples/pilot-slc-fees/README.md`. The step as planned:
+   publish part of Salt Lake City's schedule as `examples/pilot-slc-fees`, with a README
    listing what did not fit. It is a real HTML table, so prices stay beside their names, and most
    rows cite the city code. The PDF schedules lose that link when their text is pulled out. Check
    reuse terms first. The site refuses automated downloads, so work only from the copy saved by
